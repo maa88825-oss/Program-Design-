@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الوحدات التدريبية — البرنامج السنوي للكروس فت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080a0c;--dark:#0f1215;--card:#151920;--card2:#1c2228;--border:#252d36;--fire:#ff4500;--gold:#f5a623;--steel:#3a8ef0;--green:#22c55e;--purple:#a855f7;--text:#dde2e8;--muted:#6b7585;--phase1:#ff4500;--phase2:#f5a623;--phase3:#3a8ef0;--phase4:#22c55e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* TOP BAR */
+.topbar{background:var(--dark);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:16px}
+.topbar-logo{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;color:var(--fire);white-space:nowrap}
+.topbar-info{font-size:0.75rem;color:var(--muted)}
+.topbar-prog{display:flex;align-items:center;gap:8px;font-size:0.78rem}
+.prog-dot{width:8px;height:8px;border-radius:50%;background:var(--fire)}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 60px)}
+
+/* SIDEBAR */
+.sidebar{background:var(--dark);border-left:1px solid var(--border);overflow-y:auto;padding:16px 0;position:sticky;top:60px;height:calc(100vh - 60px)}
+.phase-group{margin-bottom:4px}
+.phase-btn{width:100%;display:flex;align-items:center;gap:10px;padding:12px 20px;background:none;border:none;color:var(--text);cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.88rem;font-weight:600;text-align:right;transition:background 0.2s}
+.phase-btn:hover{background:rgba(255,255,255,0.04)}
+.phase-btn.active{background:rgba(255,69,0,0.08)}
+.phase-indicator{width:4px;height:28px;border-radius:2px;flex-shrink:0}
+.week-list{display:none;padding:4px 0}
+.week-list.open{display:block}
+.week-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 20px 8px 36px;background:none;border:none;color:var(--muted);cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem;text-align:right;transition:all 0.2s;border-right:2px solid transparent}
+.week-btn:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.week-btn.active{color:var(--fire);border-right-color:var(--fire);background:rgba(255,69,0,0.05)}
+.week-badge{font-size:0.7rem;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,0.06);color:var(--muted)}
+.week-btn.active .week-badge{background:rgba(255,69,0,0.15);color:var(--fire)}
+.deload-badge{background:rgba(34,197,94,0.15)!important;color:var(--green)!important}
+
+/* MAIN CONTENT */
+.main{padding:28px;overflow-y:auto}
+.welcome{text-align:center;padding:80px 20px;color:var(--muted)}
+.welcome h2{font-family:'Oswald',sans-serif;font-size:2rem;color:var(--text);margin-bottom:12px}
+.welcome p{font-size:0.9rem}
+
+/* WEEK HEADER */
+.week-header{margin-bottom:28px}
+.week-phase-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:12px;font-weight:600}
+.week-title{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;margin-bottom:6px}
+.week-meta{display:flex;gap:20px;flex-wrap:wrap}
+.week-meta-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--muted)}
+.deload-banner{background:linear-gradient(135deg,rgba(34,197,94,0.1),rgba(34,197,94,0.05));border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:14px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px;font-size:0.88rem;color:var(--green)}
+
+/* DAY TABS */
+.day-tabs{display:flex;gap:8px;margin-bottom:24px}
+.day-tab{flex:1;padding:14px 12px;background:var(--card);border:1px solid var(--border);border-radius:14px;cursor:pointer;text-align:center;transition:all 0.25s;font-family:'Cairo',sans-serif}
+.day-tab:hover{border-color:rgba(255,255,255,0.15);background:var(--card2)}
+.day-tab.active{background:rgba(255,69,0,0.1);border-color:var(--fire)}
+.day-tab-num{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--fire);line-height:1;margin-bottom:4px}
+.day-tab.active .day-tab-num{color:var(--fire)}
+.day-tab-type{font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.day-tab.active .day-tab-type{color:var(--text)}
+.day-tab-title{font-size:0.78rem;color:var(--muted);margin-top:3px}
+
+/* SESSION CARD */
+.session-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:20px}
+.session-top{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.session-top-info h3{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:6px}
+.session-top-info p{font-size:0.85rem;color:var(--muted)}
+.session-type-badge{padding:6px 16px;border-radius:8px;font-family:'Oswald',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:1px;white-space:nowrap;flex-shrink:0}
+.type-gm{background:rgba(168,85,247,0.15);color:#a855f7;border:1px solid rgba(168,85,247,0.3)}
+.type-ws{background:rgba(58,142,240,0.15);color:var(--steel);border:1px solid rgba(58,142,240,0.3)}
+.type-gwm{background:rgba(255,69,0,0.15);color:var(--fire);border:1px solid rgba(255,69,0,0.3)}
+
+/* LESSON BLOCKS */
+.lesson-blocks{padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lesson-block{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:18px 20px;transition:border-color 0.2s}
+.lesson-block:hover{border-color:rgba(255,255,255,0.12)}
+.lesson-block.wod-block{grid-column:1/-1;background:linear-gradient(135deg,rgba(255,69,0,0.07),rgba(255,69,0,0.03));border-color:rgba(255,69,0,0.25)}
+.lesson-block.mental-block{grid-column:1/-1;background:linear-gradient(135deg,rgba(58,142,240,0.07),rgba(58,142,240,0.03));border-color:rgba(58,142,240,0.25)}
+.block-header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.block-num{font-family:'Oswald',sans-serif;font-size:0.75rem;color:var(--muted);width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600}
+.block-title{font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;letter-spacing:0.5px}
+.block-time{font-size:0.68rem;padding:2px 8px;border-radius:10px;background:rgba(245,166,35,0.12);color:var(--gold);margin-right:auto;letter-spacing:1px;font-weight:600}
+.block-body{font-size:0.85rem;color:var(--muted);line-height:1.8}
+.block-body b{color:var(--text);font-weight:600}
+.wod-block .block-body{font-size:0.9rem;color:var(--text)}
+.wod-block .block-title{color:var(--fire)}
+.mental-block .block-body{color:var(--text);font-style:italic;font-size:0.95rem;text-align:center;padding:4px 0}
+.mental-block .block-title{color:var(--steel)}
+.scaled-note{display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--green);background:rgba(34,197,94,0.08);padding:3px 10px;border-radius:8px;margin-top:8px}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:12px;padding:16px 28px;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-pill{display:flex;align-items:center;gap:6px;font-size:0.78rem;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,0.04)}
+.stat-pill span{color:var(--muted)}
+.stat-pill strong{color:var(--text)}
+
+/* PHASE COLORS */
+[data-phase="1"] .phase-indicator{background:var(--phase1)}
+[data-phase="2"] .phase-indicator{background:var(--phase2)}
+[data-phase="3"] .phase-indicator{background:var(--phase3)}
+[data-phase="4"] .phase-indicator{background:var(--phase4)}
+[data-phase="1"] .phase-btn-text{color:var(--phase1)}
+[data-phase="2"] .phase-btn-text{color:var(--phase2)}
+[data-phase="3"] .phase-btn-text{color:var(--phase3)}
+[data-phase="4"] .phase-btn-text{color:var(--phase4)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;right:-280px;top:60px;height:calc(100vh - 60px);width:280px;z-index:90;transition:right 0.3s;box-shadow:-4px 0 20px rgba(0,0,0,0.5)}
+  .sidebar.open{right:0}
+  .lesson-blocks{grid-template-columns:1fr}
+  .lesson-block.wod-block,.lesson-block.mental-block{grid-column:1}
+  .menu-btn{display:flex}
+}
+@media(min-width:901px){.menu-btn{display:none}}
+.menu-btn{align-items:center;gap:6px;padding:7px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89}
+.overlay.show{display:block}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted);font-size:0.9rem}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu-btn" onclick="toggleSidebar()" id="menuBtn">☰ القائمة</button>
+    <div class="topbar-logo">CF · ANNUAL PROGRAM</div>
+  </div>
+  <div class="topbar-info" id="topbarInfo">اختر مرحلة وأسبوعاً للبدء</div>
+  <div class="topbar-prog">
+    <div class="prog-dot"></div>
+    <span style="font-size:0.75rem;color:var(--muted)">144 وحدة تدريبية</span>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div id="sidebarContent"></div>
+  </aside>
+  <main class="main" id="mainContent">
+    <div class="welcome">
+      <h2>الوحدات التدريبية السنوية</h2>
+      <p>اختر مرحلة وأسبوعاً من القائمة الجانبية لعرض الوحدات التدريبية</p>
+      <p style="margin-top:8px;font-size:0.8rem">4 مراحل · 48 أسبوعاً · 144 وحدة تدريبية كاملة</p>
+    </div>
+  </main>
+</div>
+
+<script>
+// ─── DATA: ALL 144 SESSIONS ───────────────────────────────────────────────────
+const PHASES = [
+  {id:1, name:"Foundation", nameAr:"التأسيس", color:"#ff4500", rm:"50–65%", rpe:"5–6"},
+  {id:2, name:"Progression", nameAr:"التطور", color:"#f5a623", rm:"65–75%", rpe:"6–8"},
+  {id:3, name:"Performance", nameAr:"الأداء", color:"#3a8ef0", rm:"80–95%", rpe:"8–10"},
+  {id:4, name:"Consolidation", nameAr:"التثبيت", color:"#22c55e", rm:"متغير", rpe:"7–10"}
+];
+
+const DELOAD_WEEKS = [4,8,12]; // per phase
+
+const DAY_TYPES = ["G+M","W+S","G+W+M"];
+const DAY_LABELS = ["Gymnastics + Metcon","Weightlifting + Strength","Complex WOD"];
+
+// ─── PHASE 1: FOUNDATION ──────────────────────────────────────────────────────
+const P1 = {
+  // WEEK 1
+  "1-1-1":{
+    wug:"400m جري خفيف + 2 جولات: 10 Air Squats، 10 Push-ups، 5 Inchworms",
+    wus:"Hollow Body Hold 3×20ث + Dead Hang 3×10ث + Kipping Swing تمرين أساسي",
+    skills:"Pull-up Progressions — 3×5 Jumping Pull-ups + 3×3 Banded Pull-ups (تركيز على المسار والوضعية)",
+    str:"Strict Press: 5×5 @ 50% RM | راحة 90 ثانية | تركيز على الضغط الكامل والكتف المستقر",
+    wod:"AMRAP 12 دقيقة:\n• 10 Push-ups\n• 15 Air Squats\n• 200m Run",
+    cd:"Hip Flexor Stretch 30ث×2 | Shoulder Cross-body 30ث×2 | Lat Stretch 30ث",
+    mc:"كل تكرار هو خطوة نحو نسخة أقوى — ابدأ بالتركيز وانتهِ بالتركيز",
+    scaled:"Knee Push-ups / 100m Run"
+  },
+  "1-1-2":{
+    wug:"500m Rowing خفيف + Hip Circles 10×2 + Leg Swings 10×2 + PVC Pass-through 10",
+    wus:"PVC Overhead Squat 3×10 + Hip Flexor Stretch + Shoulder Mobility بالحائط",
+    skills:"Overhead Squat بـ PVC — وضعية القدمين، تعشيق المرفقين، نقطة الثقل — 4×5",
+    str:"Back Squat: 5×5 @ 50% RM | راحة 2 دقيقة | تركيز على العمق والركبتين فوق الأصابع",
+    wod:"For Time:\n• 21-15-9:\n• Deadlift @ 50% RM\n• Box Jumps (60/50cm)\n• Sit-ups",
+    cd:"Pigeon Stretch 45ث×2 كل جانب | Ankle Circles | Thoracic Extension على Foam Roller",
+    mc:"الوضعية الصحيحة اليوم هي أساس قوتك غداً",
+    scaled:"Romanian Deadlift / Step-ups"
+  },
+  "1-1-3":{
+    wug:"3 جولات: 200m جري + 10 Hip Swings + 10 Arm Circles + 5 Burpees",
+    wus:"Barbell Warm-up: 10 RDL + 10 Hang Shrug + 10 High Pull + 5 Muscle Snatch (PVC)",
+    skills:"Hang Power Snatch من الركبة — 4×3 بوزن خفيف مع تصحيح فوري من المدرب",
+    str:"Front Squat: 4×5 @ 50% RM | راحة 90 ثانية | تثبيت المرفقين عالياً",
+    wod:"EMOM 15 دقيقة:\n• دقيقة 1: 8 Hang Power Snatch (خفيف)\n• دقيقة 2: 12 Box Jumps\n• دقيقة 3: 10 Ring Rows",
+    cd:"Shoulder Circles + Wrist Rotations + Quad Stretch + Foam Roller الظهر",
+    mc:"تعلّم بعقلك واجهد بجسدك — الحركة الكاملة تبني الرياضي الكامل",
+    scaled:"PVC Snatch / Step-ups / Banded Rows"
+  },
+  // WEEK 2
+  "1-2-1":{
+    wug:"2 مين Jump Rope + 3 جولات: 10 Arm Circles، 5 Push-ups، 10 Glute Bridges",
+    wus:"Ring Support Hold 3×15ث + Push-up Plus 3×8 + Shoulder Pass-through",
+    skills:"Ring Dip Negatives — 5×3 ببطء 3 ثوانٍ نزول + Strict Ring Dip (من يستطيع)",
+    str:"Push Press: 5×5 @ 50% RM | راحة 90 ثانية | الدفع من الكعبين",
+    wod:"For Time — 5 جولات:\n• 5 Pull-ups (أو Jumping)\n• 10 Push-ups\n• 15 Air Squats",
+    cd:"Doorway Chest Stretch + Tricep Stretch + Neck Rolls + Child's Pose 45ث",
+    mc:"الاتساق يبني البطولة — 5 جولات صحيحة خير من 10 جولات مكسورة",
+    scaled:"Banded Pull-ups / Knee Push-ups"
+  },
+  "1-2-2":{
+    wug:"500m Row + 2 جولات: 10 Romanian Deadlift بعصا + 10 Hip Circles + 10 Good Mornings",
+    wus:"Barbell Hip Hinge drill × 10 + Box Depth Drops × 5 + Squat-to-stand × 10",
+    skills:"Power Clean من الأرض — وضعية البداية، مرحلة الشد، الاستقبال — 5×3 خفيف",
+    str:"Deadlift: 5×5 @ 55% RM | راحة 2 دقيقة | تفعيل Lats قبل كل رفعة",
+    wod:"EMOM 12 دقيقة:\n• دقيقة 1: 5 Deadlift @ 60% RM\n• دقيقة 2: 10 Box Jumps\n• دقيقة 3: 15 Sit-ups\n• دقيقة 4: 20 Jump Rope",
+    cd:"Hamstring Stretch 45ث×2 + Lower Back Twist + Hip 90/90 + Foam Roller هامسترينج",
+    mc:"كل رفعة تبني ثقتك بجسدك — ثق بالعملية",
+    scaled:"Romanian Deadlift / Step-ups / Regular Sit-ups"
+  },
+  "1-2-3":{
+    wug:"400m جري + 10 Jump Squats + 10 PVC Good Mornings + 10 Banded Pull-aparts",
+    wus:"Burgener Warm-up بـ PVC كامل + 5 OHS + 5 Snatch Balance",
+    skills:"Power Snatch من الأرض — 4×3 بوزن خفيف، تركيز على الانتزاع السريع",
+    str:"Push Jerk: 4×4 @ 50% RM | تدريب الانفجار والإيقاع",
+    wod:"AMRAP 15 دقيقة:\n• 10 Wall Balls (9/6kg)\n• 10 Push-ups\n• 10 Jump Rope × 10 تكرار\n• 5 Pull-ups",
+    cd:"Wrist Flexibility + Shoulder Dislocates + Hip Opener + Calf Stretch",
+    mc:"كل حركة تعلمتها اليوم ستستخدمها في أقوى WOD لاحقاً",
+    scaled:"6kg Wall Ball / Knee Push-ups / Single Unders"
+  },
+  // WEEK 3
+  "1-3-1":{
+    wug:"3 مين Jump Rope + 2 جولات: 10 Mountain Climbers، 10 Jumping Jacks، 5 Burpees",
+    wus:"Hollow Rock 3×10 + Superman 3×10 + Bar Hang 3×20ث",
+    skills:"Kipping Pull-up تقنية — الميزان والإيقاع — 4 جولات تدريبية",
+    str:"Weighted Pull-up أو Band Assisted: 5×3 (أقصى مقاومة ممكنة بشكل صحيح)",
+    wod:"Tabata — 8 جولات × 20ث عمل / 10ث راحة:\n• Push-ups\n• Sit-ups\n• Air Squats\n(وثّق أقل تكرار في كل حركة)",
+    cd:"PNF Shoulder Stretch + Pigeon Pose + Box Hip Flexor Stretch",
+    mc:"Tabata يختبر عقلك أكثر من جسدك — لا تتوقف في آخر جولة",
+    scaled:"Knee Push-ups"
+  },
+  "1-3-2":{
+    wug:"500m Row + Dynamic Stretching كامل + 10 Barbell Good Mornings + 5 Front Squats فارغ",
+    wus:"Hip Mobility Circuit: 90/90 + Couch Stretch + Ankle Rotation × 10 كل جانب",
+    skills:"Back Squat تقنية متعمقة — فيديو + تحليل + تصحيح فردي — 4×5 بوزن تقني",
+    str:"Back Squat: 5×3 @ 60% RM | راحة 2.5 دقيقة | اختبار عمق أعمق",
+    wod:"For Time:\n• 30 Back Squats @ 40% RM\n• 20 Box Jumps\n• 10 Burpees\n• 20 Box Jumps\n• 30 Air Squats",
+    cd:"Full Squat Hold 3×30ث + Couch Stretch + Quad Foam Roll",
+    mc:"القوة تأتي من القاع — اكسر المستوى الأدنى وارتفع",
+    scaled:"35% RM / Step-ups / Reduced reps"
+  },
+  "1-3-3":{
+    wug:"400m جري + PVC Complex 3×8 + Jump Rope 50 تكرار + Banded Hip Activation",
+    wus:"Barbell Complex بارّ فارغ: 5 Deadlift + 5 Hang Clean + 5 Front Squat + 5 Press",
+    skills:"Hang Power Clean + Push Jerk = Push Press — 5×3 بوزن خفيف",
+    str:"Clean + Push Jerk Complex: 5×2+2 @ 50% Clean RM",
+    wod:"AMRAP 18 دقيقة:\n• 5 Hang Power Clean @ 50%\n• 10 Push-ups\n• 15 Air Squats\n• 200m Run",
+    cd:"Full Body Stretch: Calves + Hamstring + Hip + Shoulder + Wrist",
+    mc:"الحركات المركبة تبني رياضياً متكاملاً — استمتع بالتعلم",
+    scaled:"40% / Knee Push-ups / 100m Run"
+  },
+  // WEEK 4 - DELOAD
+  "1-4-1":{
+    wug:"5 دقائق Row خفيف + Shoulder Mobility كامل + Ankle/Hip Activation",
+    wus:"Hollow Body + Arch Body + Dead Bug تمارين تنشيطية",
+    skills:"Pull-up مراجعة تقنية — Strict focus — 3×5 (ركّز على الجودة لا الكمية)",
+    str:"Strict Press: 3×5 @ 40% RM | راحة 2 دقيقة | أسبوع تعافي نشط",
+    wod:"AMRAP 10 دقيقة (خفيف — RPE 4):\n• 10 Ring Rows\n• 15 Air Squats\n• 200m Walk/Jog",
+    cd:"15 دقائق Mobility كاملة: Hip + Shoulder + Thoracic + Ankle",
+    mc:"التعافي جزء من البرنامج — جسدك يبني القوة في الراحة",
+    scaled:"جميع الحركات خفيفة جداً"
+  },
+  "1-4-2":{
+    wug:"400m جري خفيف + Dynamic Mobility 5 دقائق",
+    wus:"PVC Overhead Squat + Ankle Mobility + T-spine Opener",
+    skills:"Deadlift + Back Squat مراجعة تقنية — لا وزن ثقيل",
+    str:"Deadlift: 3×5 @ 40% RM + Back Squat: 3×5 @ 40% RM",
+    wod:"For Time (خفيف):\n• 3 جولات:\n• 10 Romanian Deadlift (خفيف)\n• 15 Goblet Squats\n• 200m Walk",
+    cd:"20 دقائق Stretching كامل للجسم",
+    mc:"أسبوع التعافي يُعيد شحن طاقتك للمرحلة القادمة",
+    scaled:"كل شيء خفيف في Deload"
+  },
+  "1-4-3":{
+    wug:"5 دقائق Row + Light Mobility Circuit",
+    wus:"Movement Review: Snatch + Clean + Jerk بـ PVC فقط",
+    skills:"مراجعة شاملة لجميع تقنيات الأسابيع 1-3 مع المدرب",
+    str:"Technique Session: 5×3 PVC Snatch + 5×3 PVC Clean + تقييم فردي",
+    wod:"EMOM 12 دقيقة (خفيف):\n• دقيقة 1: 5 Power Snatch (PVC)\n• دقيقة 2: 10 Air Squats\n• دقيقة 3: 10 Ring Rows",
+    cd:"Full Body Stretch + Foam Rolling كامل + مراجعة الأهداف",
+    mc:"رأيت تقدمك في 4 أسابيع — تخيّل ما ستحققه في 48",
+    scaled:"كل شيء تقني فقط"
+  },
+  // WEEK 5
+  "1-5-1":{
+    wug:"3 مين Jump Rope + 2 جولات: 10 Push-ups، 10 Hollow Rocks، 10 Air Squats",
+    wus:"Bar Kipping Swings × 10 + L-hang محاولات + Tuck position",
+    skills:"Toes-to-Bar مقدمة — 4 جولات: Hanging Knee Raise ثم محاولة TTB",
+    str:"Bench Press: 5×5 @ 55% RM | تنشيط Retraction + Depression للكتف",
+    wod:"AMRAP 15 دقيقة:\n• 10 Knee-to-Elbow\n• 15 Push-ups\n• 20 Double-Unders (أو 60 Single)\n• 10 Box Jumps",
+    cd:"Chest Opener + Lat Stretch + Thoracic Mobility + Wrist Stretch",
+    mc:"كل تحسن صغير يُراكم نتيجة كبيرة — ثق بالتدريج",
+    scaled:"Hanging Knee Raise / Knee Push-ups / Single Unders"
+  },
+  "1-5-2":{
+    wug:"500m Row + 10 Hip CARs + 10 Ankle CARs + PVC OHS × 10",
+    wus:"Snatch Grip Deadlift × 5 + Snatch Pull × 5 + Power Snatch خفيف × 5",
+    skills:"Squat Snatch مقدمة — من Overhead Squat ← Snatch Balance ← Squat Snatch",
+    str:"Romanian Deadlift: 4×8 @ 50% + Barbell Row: 4×8 @ 50%",
+    wod:"For Time:\n• 15 Power Snatch @ 40%\n• 400m Run\n• 12 Power Snatch @ 40%\n• 400m Run\n• 9 Power Snatch @ 40%",
+    cd:"Posterior Shoulder Stretch + Lat PNF + Hamstring Stretch",
+    mc:"الانتزاع الصحيح هو 1% تقنية × 99% ممارسة — صبر",
+    scaled:"35% / 200m Run"
+  },
+  "1-5-3":{
+    wug:"400m جري + 10 Burpees + 10 Jump Squats + 10 Mountain Climbers",
+    wus:"Barbell Complex خفيف: Power Clean + Front Squat + Push Press × 5",
+    skills:"Clean & Jerk متكاملة — ربط الحركتين — 4×3 بوزن تقني",
+    str:"Front Squat: 5×4 @ 55% RM | Pause 2 ثانية في القاع",
+    wod:"Chipper For Time:\n• 30 Sit-ups\n• 25 Box Jumps\n• 20 Push-ups\n• 15 Hang Power Clean @ 50%\n• 10 Push Jerk @ 50%\n• 5 Bar Muscle-up (أو 10 Jumping Muscle-up)",
+    cd:"Full Hip Mobility + Shoulder Decompression + Spinal Twist",
+    mc:"Chipper يختبر صبرك — ركّز على الحركة التالية لا على النهاية",
+    scaled:"40% / Jumping Muscle-up / Reduced reps"
+  },
+  // WEEK 6
+  "1-6-1":{
+    wug:"2 مين Assault Bike + 2 جولات: 10 Sit-ups، 10 Push-ups، 10 Hollow Rocks",
+    wus:"Hollow Body Practice 3×30ث + Arch Body 3×15ث + Ring Support 2×20ث",
+    skills:"Bar Muscle-up Progressions — Kipping Swing → High Pull → Transition Drill",
+    str:"Strict Pull-up: Max × 5 جولات (أو Banded) | راحة 2 دقيقة",
+    wod:"EMOM 18 دقيقة:\n• دقيقة 1: Max Push-ups في 40ث\n• دقيقة 2: 15 Sit-ups\n• دقيقة 3: 200m Run",
+    cd:"Lat Stretch + Bicep Wall Stretch + Child's Pose + Thoracic Roll",
+    mc:"القوة في الشد = حرية في الجمباز",
+    scaled:"Banded Pull-ups"
+  },
+  "1-6-2":{
+    wug:"400m جري + Hip Opener Circuit + Barbell Rollout × 10",
+    wus:"Deadlift Warm-up Sets: 40% × 5 + 50% × 3 + 55% × 2",
+    skills:"Sumo Deadlift مقدمة — وضعية القدمين الواسعة + حركة الحوض",
+    str:"Deadlift: 5×3 @ 65% RM | راحة 2.5 دقيقة | قوة الشد من الأرض",
+    wod:"For Time — 3 جولات:\n• 10 Deadlift @ 60% RM\n• 20 Box Jumps\n• 30 Double-Unders\n• 10 Pull-ups",
+    cd:"Hamstring + Lower Back + Glute Stretch + Foam Roller",
+    mc:"الظهر القوي هو حياة طويلة — اعتنِ بتقنيتك دائماً",
+    scaled:"55% / Step-ups / Single Unders / Jumping Pull-ups"
+  },
+  "1-6-3":{
+    wug:"500m Row + 10 PVC Overhead Squats + 10 Good Mornings + 5 Burpees",
+    wus:"Snatch Balance 3×5 (خفيف) + Overhead Squat 3×5 + Drop Snatch تمرين",
+    skills:"Overhead Squat Load Building — من PVC إلى أثقل وزن يمكن التحكم به",
+    str:"Overhead Squat: 5×3 @ 50% Snatch RM | تثبيت كامل فوق الرأس",
+    wod:"AMRAP 20 دقيقة:\n• 5 OHS @ 45%\n• 10 Pull-ups\n• 15 Box Jumps\n• 200m Run",
+    cd:"Shoulder Complex Stretch + Hip Flexor + Wrist Mobility",
+    mc:"كل دورة من الـ AMRAP هي نصر — لا تحسب الدورات فقط، احسب تحسنك",
+    scaled:"35% / Jumping Pull-ups / Step-ups"
+  },
+  // WEEK 7
+  "1-7-1":{
+    wug:"3 مين Jump Rope + 3 جولات: 10 Air Squats، 5 Burpees، 10 Hollow Rocks",
+    wus:"Ring Dip Progression: Support Hold → Dip Negative → Full Dip",
+    skills:"Dip Strength: Ring Dips Banded أو Strict — 5×3-5",
+    str:"Push Press: 5×4 @ 60% RM | انفجار من الحوض + لا إفراط في الانحناء",
+    wod:"For Time:\n• 21 Handstand Push-ups (أو Push-ups)\n• 400m Run\n• 15 HSPU (أو Push-ups)\n• 400m Run\n• 9 HSPU (أو Push-ups)",
+    cd:"Shoulder Decompression Stretch + Neck + Upper Trap Release",
+    mc:"الضغط على الرأس يبني قيادة — ارفع نفسك فوق مستواك",
+    scaled:"Box HSPU / Push-ups / 200m Run"
+  },
+  "1-7-2":{
+    wug:"500m Row + Dynamic Leg Swings + Box Depth Drops × 5 + Goblet Squat × 10",
+    wus:"Clean Warm-up: Deadlift + Hang Pull + Hang Muscle Clean + Hang Power Clean × 5",
+    skills:"Squat Clean مقدمة — من Power Clean إلى إيقاع الجلوس السريع",
+    str:"Back Squat: 5×4 @ 60% RM | ثالث أثقل أسبوع في المرحلة",
+    wod:"EMOM 15 دقيقة:\n• دقيقة 1: 3 Squat Clean @ 55%\n• دقيقة 2: 6 Front Squat\n• دقيقة 3: 9 Box Jumps",
+    cd:"Pigeon + Figure Four + Quad Stretch + Ankle Dorsiflexion",
+    mc:"الجلسة السريعة في الـ Clean تبنى على الثقة — ثق بقدميك",
+    scaled:"Power Clean / Step-ups"
+  },
+  "1-7-3":{
+    wug:"400m جري + 10 Jumping Jacks + 10 Hip Circles + 10 Arm Circles",
+    wus:"Complex: 5 Hang Clean + 5 Front Squat + 5 Push Jerk بعصا",
+    skills:"Split Jerk تقنية — وضعية الانقسام + تثبيت + عودة — 5×3",
+    str:"Clean & Jerk: 5×2 @ 55% Clean RM | ربط الحركتين بسلاسة",
+    wod:"AMRAP 18 دقيقة:\n• 3 Clean & Jerk @ 55%\n• 6 Pull-ups\n• 9 Burpees\n• 12 Air Squats",
+    cd:"Split Jerk Stretch + Hip Lunge Deep + Overhead Position Mobility",
+    mc:"الرياضي الكامل يتقن الحركة الكاملة — Clean to Jerk = قوة + تقنية + شجاعة",
+    scaled:"50% / Jumping Pull-ups"
+  },
+  // WEEK 8 - DELOAD
+  "1-8-1":{
+    wug:"5 دقائق Bike Erg خفيف + Mobility كامل",
+    wus:"Hollow + Arch + Pull-up Position Holds",
+    skills:"Skill Review: Pull-ups + Push-ups + Kipping — 3×5 خفيف",
+    str:"Push Press: 3×5 @ 45% RM | أسبوع تعافي",
+    wod:"AMRAP 10 (RPE 4):\n• 10 Ring Rows\n• 10 Push-ups\n• 10 Sit-ups\n• 200m Walk",
+    cd:"20 دقائق Mobility",
+    mc:"الراحة ليست كسلاً — إنها استثمار في التدريب القادم",
+    scaled:"كل شيء خفيف"
+  },
+  "1-8-2":{
+    wug:"400m Walk + Hip CARs + Shoulder CARs",
+    wus:"Barbell Warm-up بالعصا فقط",
+    skills:"Deadlift + Squat مراجعة — تصوير الأداء + تحليل",
+    str:"Deadlift: 3×5 @ 45% + Back Squat: 3×5 @ 45%",
+    wod:"For Time (خفيف — 3 جولات):\n• 10 Romanian Deadlift\n• 10 Goblet Squat\n• 200m Jog",
+    cd:"Full Body Foam Rolling 15 دقيقة",
+    mc:"تحليل فيديو أدائك — أين تحسنت؟ ما هدف الأسابيع الأربعة القادمة؟",
+    scaled:"كل شيء تقني"
+  },
+  "1-8-3":{
+    wug:"5 دقائق Rowing + Light Mobility",
+    wus:"PVC Complex: Snatch + Clean + Jerk",
+    skills:"Olympic Lifting تقنية مراجعة شاملة بالفيديو",
+    str:"Power Snatch: 5×2 @ 40% + Power Clean: 5×2 @ 40%",
+    wod:"EMOM 12 (خفيف):\n• دقيقة 1: 3 Power Snatch\n• دقيقة 2: 3 Power Clean\n• دقيقة 3: 10 Air Squats",
+    cd:"Full Body Stretch + Goals Setting للأسابيع 9-12",
+    mc:"كل Deload Week هي صفحة جديدة — اكتب أهدافك الآن",
+    scaled:"40% فقط"
+  },
+  // WEEK 9
+  "1-9-1":{
+    wug:"2 مين Jump Rope + 3 جولات: 10 Hollow Rocks، 10 Superman، 5 Strict Pull-ups",
+    wus:"Toes-to-Bar Warm-up: Kipping Swing + Knee Raise + TTB محاولات",
+    skills:"Toes-to-Bar تطوير — 4×5 TTB (أو Knee-to-Elbow) + ربط التكرارات",
+    str:"Weighted Pull-up: 5×3 (أضف وزن/مقاومة إذا أمكن)",
+    wod:"For Time:\n• 30 Toes-to-Bar (أو Knee-to-Elbow)\n• 30 Box Jumps\n• 400m Run\n• 20 Pull-ups\n• 20 Wall Balls\n• 400m Run",
+    cd:"Hip Flexor + Lat + Shoulder Mobility",
+    mc:"التمثيل الكامل للحركة = أقل إصابة + أقوى جسد",
+    scaled:"Hanging Knee Raise / Step-ups / Banded Pull-ups / 6kg Wall Ball"
+  },
+  "1-9-2":{
+    wug:"500m Row + Hip Mobility Circuit + Barbell Warm-up Sets تدريجي",
+    wus:"Snatch Complex: 3 Snatch Pull + 3 Hang Power Snatch + 3 OHS",
+    skills:"Squat Snatch تطوير — 4×3 بزيادة تدريجية في الوزن",
+    str:"Deadlift: 5×3 @ 65% RM + Snatch Grip Deadlift: 3×3 @ 60%",
+    wod:"EMOM 15:\n• دقيقة 1: 2 Squat Snatch @ 55%\n• دقيقة 2: 5 Chest-to-Bar Pull-ups\n• دقيقة 3: 200m Run",
+    cd:"Overhead Shoulder Mobility + Posterior Chain Stretch",
+    mc:"الانتزاع من تحت الحديد هو فن — ابنِ الفن تكراراً بعد تكرار",
+    scaled:"Power Snatch / Jumping Pull-ups / 100m Run"
+  },
+  "1-9-3":{
+    wug:"3 جولات: 400m جري + 10 Push-ups + 10 Sit-ups + 5 Burpees",
+    wus:"Complex بعصا فارغة: 5 Deadlift + 5 Hang Clean + 3 Front Squat + 3 Push Jerk",
+    skills:"Clean & Jerk تحت الضغط — 4×2 مع ضغط زمني (2 تكرار في 20 ثانية)",
+    str:"Front Squat: 5×3 @ 60% RM + Push Jerk: 5×3 @ 60%",
+    wod:"AMRAP 20 دقيقة:\n• 5 Clean & Jerk @ 55%\n• 10 Burpees\n• 15 Wall Balls\n• 200m Run",
+    cd:"Full Body Recovery: كل مجموعة عضلية عملت اليوم",
+    mc:"التحمل يُبنى من رحم التعب — مارس الفن في اللحظات الصعبة",
+    scaled:"50% / 6kg / 100m"
+  },
+  // WEEK 10 - PEAK WEEK
+  "1-10-1":{
+    wug:"3 مين Jump Rope + 3 جولات: 10 Pull-ups، 10 Push-ups، 10 Sit-ups",
+    wus:"Gymnastics Activation: Hollow + Arch + Swing + Kip",
+    skills:"Gymnastics Peak: Max Unbroken Pull-ups (3 محاولات)",
+    str:"Push Press: 5×2 @ 65% RM | أعلى تحميل في المرحلة",
+    wod:'BENCHMARK "Cindy" — AMRAP 20 دقيقة:\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats\n(وثّق العدد)',
+    cd:"Ice/Contrast + Shoulder Decompression + Hip Opener",
+    mc:"اليوم قياسي — أعطِ كل ما لديك ووثّق رقمك",
+    scaled:"Banded / Knee Push-ups"
+  },
+  "1-10-2":{
+    wug:"500m Row + Full Dynamic Warm-up + Barbell Ascending Sets",
+    wus:"Back Squat Ascending: 50% × 5 + 60% × 3 + 65% × 2",
+    skills:"Back Squat — اختبار 3RM: ارفع تدريجياً إلى أعلى وزن لـ 3 تكرارات",
+    str:"Back Squat 3RM Test | وثّق أعلى وزن | هذا سيُستخدم لحساب الأحمال في المرحلة 2",
+    wod:"For Time — \"DT\" مبسط:\n• 5 جولات:\n• 12 Deadlift @ 70kg/47kg\n• 9 Hang Power Clean\n• 6 Push Jerk",
+    cd:"Full Hip + Quad + Back Recovery",
+    mc:"اختبر نفسك اليوم — هذا الرقم هو نقطة انطلاقك للمرحلة القادمة",
+    scaled:"انقص الوزن 20-30%"
+  },
+  "1-10-3":{
+    wug:"400m جري + 10 Burpees + PVC Snatch Complex",
+    wus:"Snatch Ascending: 50% × 3 + 60% × 2 + 65% × 1",
+    skills:"Power Snatch — اختبار 3RM",
+    str:"Clean & Jerk — اختبار أعلى وزن ممكن بشكل صحيح",
+    wod:'BENCHMARK "Helen":\n• 3 جولات For Time:\n• 400m Run\n• 21 KB Swings (24/16kg)\n• 12 Pull-ups',
+    cd:"Full Body Recovery Protocol",
+    mc:"Helen ستخبرك أين تقف — سجّل الوقت وقارنه بعد 3 أشهر",
+    scaled:"16kg/12kg / Jumping Pull-ups / 200m Run"
+  },
+  // WEEK 11
+  "1-11-1":{
+    wug:"2 مين Assault Bike + Mobility Circuit",
+    wus:"Gymnastics Prep: Hollow + Arch + Kip + High Pull",
+    skills:"Muscle-up Drill: Transition Practice على Low Bar",
+    str:"Weighted Dips: 4×5 + Weighted Pull-up: 4×5",
+    wod:"For Time:\n• 21-15-9:\n• Chest-to-Bar Pull-ups\n• Handstand Push-ups\n• Box Jumps (70/60cm)",
+    cd:"Shoulder + Lat + Thoracic Mobility",
+    mc:"رياضي يتحدى حدوده كل أسبوع — ما تحديك اليوم؟",
+    scaled:"Jumping C2B / Box HSPU / Standard Box"
+  },
+  "1-11-2":{
+    wug:"500m Row + Hip + Ankle Mobility",
+    wus:"Deadlift Warm-up: 50% × 5 + 60% × 3 + 65% × 2",
+    skills:"Deadlift 1RM Test — مع إشراف المدرب",
+    str:"Deadlift 1RM + Front Squat: 4×3 @ 65%",
+    wod:"EMOM 16:\n• دقيقة 1: 4 Deadlift @ 70%\n• دقيقة 2: 8 Pull-ups\n• دقيقة 3: 12 Box Jumps\n• دقيقة 4: 15 Sit-ups",
+    cd:"Lower Back + Hamstring + Glute Recovery",
+    mc:"1RM هو ليس الهدف — الهدف هو قياس تقدمك",
+    scaled:"60% / Jumping Pull-ups"
+  },
+  "1-11-3":{
+    wug:"3 جولات: 200m جري + 10 Clean Warm-up + 5 Front Squat",
+    wus:"Clean & Jerk Ascending Sets",
+    skills:"Clean & Jerk — اختبار 2RM",
+    str:"Snatch: 5×1 @ 70% + Clean: 5×1 @ 75%",
+    wod:'AMRAP 20 دقيقة:\n• "Partner Cindy":\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats\n(أو بشكل منفرد)',
+    cd:"Full Olympic Lifting Recovery",
+    mc:"شهر لآخر — 11 أسبوع من الجهد سيُكافئك في الاختبار النهائي",
+    scaled:"Banded / Knee Push-ups"
+  },
+  // WEEK 12 - FINAL ASSESSMENT
+  "1-12-1":{
+    wug:"Easy 5 دقائق + Mobility",
+    wus:"Gymnastics Activation خفيف",
+    skills:"Max Strict Pull-up Test + Max Push-up Test + Max Sit-up Test (2 دقيقة)",
+    str:"Skill Testing — وثّق كل شيء",
+    wod:'BENCHMARK "Fran": For Time:\n• 21-15-9:\n• Thrusters (43/30kg)\n• Pull-ups',
+    cd:"Full Recovery + Phase 1 Review مع المدرب",
+    mc:"Fran تُخبرك كل شيء — هذا هو مقياس تقدمك الحقيقي في المرحلة الأولى",
+    scaled:"30/20kg / Jumping Pull-ups"
+  },
+  "1-12-2":{
+    wug:"400m جري + Hip + Ankle Mobility",
+    wus:"Olympic Lifting Warm-up",
+    skills:"Back Squat 1RM Test (مراجعة من أسبوع 10)",
+    str:"Deadlift 1RM Confirmation + Clean 1RM",
+    wod:"For Time — Phase 1 Final WOD:\n• 30 Back Squats @ 50%\n• 400m Run\n• 20 Deadlift @ 60%\n• 400m Run\n• 10 Clean @ 65%",
+    cd:"Full Recovery",
+    mc:"هذه نهاية مرحلة — وبداية قوة أكبر. جسدك أقوى مما كان",
+    scaled:"انقص الأوزان 20%"
+  },
+  "1-12-3":{
+    wug:"Easy Row + Light Mobility",
+    wus:"Movement Review كامل",
+    skills:"Phase 1 Final Assessment: تقييم جميع المهارات المكتسبة",
+    str:"Individual Assessment: أعلى وزن في كل حركة رئيسية",
+    wod:"Phase 1 Chipper For Time:\n• 50 Air Squats\n• 40 Sit-ups\n• 30 Push-ups\n• 20 Pull-ups\n• 10 Burpees\n• 400m Run",
+    cd:"15 دقائق Full Stretch + تحديد أهداف المرحلة 2",
+    mc:"أكملت المرحلة الأولى! الأساس بُني — الآن يبدأ البناء الحقيقي",
+    scaled:"حسب قدرة كل لاعب"
+  }
+};
+
+// ─── PHASE 2: PROGRESSION ────────────────────────────────────────────────────
+const P2 = {
+  "2-1-1":{wug:"3 مين Assault Bike + 2 جولات: 10 Pull-ups، 10 Push-ups، 15 Air Squats",wus:"Kipping Swing × 10 + High Kip Pull × 5 + Transition Drill × 3",skills:"Kipping Pull-up ربط التكرارات — 4 جولات: Max Unbroken Kipping",str:"Strict Pull-up: 5×4 @ أقصى مقاومة | Push Press: 4×4 @ 65%",wod:"AMRAP 15:\n• 10 Kipping Pull-ups\n• 15 Push-ups\n• 20 Air Squats\n• 200m Run",cd:"Lat + Shoulder + Hip Mobility",mc:"الـ Kipping هو كفاءة الطاقة — ابنِ الإيقاع وليس فقط القوة",scaled:"Jumping Pull-ups / Knee Push-ups"},
+  "2-1-2":{wug:"500m Row + Hip Mobility + Barbell Warm-up",wus:"Clean Complex: 3 Deadlift + 3 Hang Clean + 2 Front Squat + 1 Jerk",skills:"Squat Clean تطوير — 5×2 @ 65% | ربط الجلسة السريعة",str:"Front Squat: 5×4 @ 65% RM | تحميل متزايد من المرحلة الأولى",wod:"For Time:\n• 5 جولات:\n• 5 Squat Clean @ 65%\n• 10 Toes-to-Bar\n• 15 Wall Balls",cd:"Hip Flexor + Quad + T-spine Mobility",mc:"القوة الجديدة تحتاج إيقاعاً جديداً — اكسب الجلسة السريعة",scaled:"Power Clean / Knee-to-Elbow / 6kg"},
+  "2-1-3":{wug:"400m جري + 10 Burpees + PVC Complex",wus:"Snatch Complex تصاعدي",skills:"Squat Snatch تطوير — 4×2 @ 65%",str:"OHS: 4×4 @ 60% + Push Jerk: 4×3 @ 65%",wod:"EMOM 18:\n• دقيقة 1: 2 Squat Snatch @ 60%\n• دقيقة 2: 8 Toes-to-Bar\n• دقيقة 3: 200m Run",cd:"Wrist + Shoulder + Hip Mobility",mc:"الحركة المركبة تستدعي التركيز المركب — اجمع كل حواسك",scaled:"Power Snatch / Knee Raise / 150m"},
+  "2-2-1":{wug:"2 مين Jump Rope (DU تدريب) + Gymnastics Prep",wus:"TTB Warm-up: Kip + Knee Raise + TTB singles",skills:"Toes-to-Bar ربط التكرارات — 4 جولات: 5 TTB Unbroken",str:"Weighted Pull-up: 5×3 + Ring Dips: 5×5",wod:"For Time:\n• 50 Double-Unders\n• 30 Toes-to-Bar\n• 20 Pull-ups\n• 400m Run\n× 3 جولات",cd:"Hip Flexor + Lat + Lower Back",mc:"Double-Unders تختبر الصبر — 10 دقائق يومياً تكفي لإتقانها",scaled:"150 Single Unders / Knee-to-Elbow / Jumping PU"},
+  "2-2-2":{wug:"500m Row + Dynamic Warm-up + Clean Ascending",wus:"Complex: 3 Hang Clean + 2 Squat Clean + 1 Jerk",skills:"Clean Pull + Squat Clean — 5×2+1 @ 65%",str:"Back Squat: 5×3 @ 68% + Romanian DL: 4×6",wod:"EMOM 15:\n• دقيقة 1: 2 Squat Clean @ 68%\n• دقيقة 2: 5 Front Squats (from Clean)\n• دقيقة 3: 10 Box Jumps",cd:"Full Leg + Hip Mobility",mc:"Squat Clean = قوة في ثانية — استثمر كل لحظة",scaled:"70% من الـ 65% / Power Clean"},
+  "2-2-3":{wug:"400m + 10 Push Jerk (PVC) + 10 Split Jerk Practice",wus:"Jerk Warm-up: Push Press + Push Jerk + Split Jerk",skills:"Split Jerk تطوير — 5×2 @ 65% Clean RM",str:"Clean & Jerk: 5×1+1 @ 68%",wod:"AMRAP 20:\n• 3 Clean & Jerk @ 65%\n• 6 Bar Muscle-up (أو 12 Pull-ups)\n• 9 Burpees Over Bar\n• 12 Wall Balls",cd:"Split Position Mobility + Hip Flexor",mc:"Jerk يحتاج شجاعة للنزول — استمر في البناء",scaled:"60% / Pull-ups / 6kg"},
+  "2-3-1":{wug:"3 مين Bike + Gymnastics Circuit",wus:"Muscle-up Drills: False Grip + Transition + Low Ring Practice",skills:"Ring Muscle-up Progressions — 4 جولات تدريبية",str:"Weighted Pull-up: 5×3 + Strict HSPU: 5×3",wod:"For Time:\n• 3 جولات:\n• 5-4-3 Ring Muscle-up (أو 10-8-6 Pull-ups)\n• 10-8-6 HSPU\n• 15-12-9 Box Jumps",cd:"Shoulder + Wrist + Hip",mc:"Muscle-up هو ذروة الجمناستيك — ابنِ القوة طبقة فوق طبقة",scaled:"Jumping MU / Box HSPU"},
+  "2-3-2":{wug:"500m Row + Hip Opener + Barbell Warm-up",wus:"Deadlift + RDL + Good Morning × 5 كل واحد",skills:"Deficit Deadlift مقدمة — 2cm Deficit — 4×3",str:"Deadlift: 5×3 @ 70% + Pendlay Row: 4×6",wod:"EMOM 15:\n• دقيقة 1: 4 Deadlift @ 72%\n• دقيقة 2: 8 Chest-to-Bar Pull-ups\n• دقيقة 3: 12 Box Jumps",cd:"Full Posterior Chain Recovery",mc:"قوة الشد من الأرض هي أم القوى — لا تهمل Deadlift أبداً",scaled:"65% / Jumping C2B"},
+  "2-3-3":{wug:"400m + 10 Burpees + Olympic Warm-up",wus:"Snatch + Clean Complex تصاعدي",skills:"Power Snatch + OHS Complex: 4×2+2",str:"Snatch: 5×2 @ 68% + Clean: 5×2 @ 70%",wod:"AMRAP 20:\n• 2 Squat Snatch @ 65%\n• 4 Squat Clean @ 65%\n• 6 Toes-to-Bar\n• 8 Box Jumps\n• 200m Run",cd:"Full Recovery Protocol",mc:"Olympic Lifting هو الذروة التقنية — استمتع بإتقانه",scaled:"60% / Knee Raise / Step-ups"},
+  // WEEK 4 DELOAD P2
+  "2-4-1":{wug:"Easy 5 مين + Mobility",wus:"Light Gymnastics Activation",skills:"Pull-up + Dip مراجعة تقنية",str:"Push Press: 3×5 @ 50% | Light Recovery",wod:"AMRAP 10 (خفيف):\n• 8 Ring Rows\n• 12 Air Squats\n• 200m Jog",cd:"20 دقائق Full Mobility",mc:"الراحة هي عندما تُصبح القوة",scaled:"كل شيء خفيف"},
+  "2-4-2":{wug:"400m Jog + Hip Mobility",wus:"Light Barbell Complex",skills:"Squat technique review — no heavy load",str:"Back Squat: 3×5 @ 50% + Front Squat: 3×5 @ 50%",wod:"For Time (خفيف):\n• 3 جولات:\n• 10 Goblet Squat\n• 10 Romanian DL\n• 200m Walk",cd:"Full Body Foam Roll",mc:"أسبوع التعافي يُعيد شحن الإرادة",scaled:"كل شيء خفيف"},
+  "2-4-3":{wug:"500m Easy Row + Light Mobility",wus:"PVC Olympic Complex",skills:"Olympic Lifting مراجعة تقنية + تصوير",str:"Power Snatch: 5×2 @ 50% + Clean: 5×2 @ 50%",wod:"EMOM 12 (خفيف):\n• دقيقة 1: 2 Power Snatch\n• دقيقة 2: 2 Power Clean\n• دقيقة 3: 10 Air Squats",cd:"Full Stretch + Phase 2 Goals Review",mc:"حدّد هدفاً واحداً لكل أسبوع في المرحلة الثانية",scaled:"كل شيء خفيف"},
+  // WEEKS 5-12 P2 (condensed format)
+  "2-5-1":{wug:"3 مين Jump Rope + Gymnastics Circuit",wus:"HSPU Progression Warm-up",skills:"Strict HSPU تطوير — من Box إلى Wall — 4×3",str:"Strict Press: 5×3 @ 70% + Weighted Pull-up: 5×3",wod:"For Time:\n• 21-15-9-6-3:\n• HSPU\n• Pull-ups\n• Box Jumps",cd:"Shoulder + Neck + Upper Back Mobility",mc:"HSPU هو Push Press بوزن جسدك — ابنِ القوة الهيكلية",scaled:"Box HSPU / Banded"},
+  "2-5-2":{wug:"500m Row + Hip Mobility + Barbell Warm-up",wus:"Front Squat Ascending: 50%×5 + 60%×3 + 70%×2",skills:"Front Squat تقنية + Paused Front Squat — 4×3",str:"Front Squat: 5×3 @ 72% RM",wod:"EMOM 16:\n• دقيقة 1: 3 Squat Clean @ 70%\n• دقيقة 2: 6 Ring Dips\n• دقيقة 3: 9 Box Jumps\n• دقيقة 4: 12 Sit-ups",cd:"Quad + Hip Flexor + Ankle Mobility",mc:"Front Squat يبني ظهراً لا يُهزم",scaled:"65% / Banded Dips"},
+  "2-5-3":{wug:"400m Run + 10 Burpees + Olympic Prep",wus:"Snatch Balance 3×3 + OHS 3×3",skills:"Snatch Balance ربط بـ Squat Snatch — 4×2+2",str:"OHS: 4×4 @ 62% + Snatch: 4×2 @ 68%",wod:"AMRAP 18:\n• 2 Squat Snatch @ 67%\n• 6 Chest-to-Bar\n• 9 Toes-to-Bar\n• 12 Wall Balls",cd:"Full Overhead + Hip Recovery",mc:"كل عنصر في الـ AMRAP يختبر قدرة مختلفة — أجدهم كلهم",scaled:"60% / Regular Pull-ups / Knee Raise"},
+  "2-6-1":{wug:"3 مين Bike + Bar Muscle-up Drills",wus:"False Grip + Transition Practice",skills:"Bar Muscle-up تطوير — 4 جولات تدريبية",str:"Weighted Pull-up + Weighted Dip: 4×4 كلاهما",wod:"For Time:\n• 10-8-6-4-2:\n• Bar Muscle-ups (أو × 2 Pull-ups)\n• Box Jump-Overs\n• KB Swings (32/24kg)",cd:"Shoulder Joint Mobility + Foam Roll",mc:"Muscle-up هو حد فاصل — استمر في تجاوز حدودك",scaled:"Pull-ups / 24kg"},
+  "2-6-2":{wug:"500m Row + Power Mechanics Warm-up",wus:"Power Clean Ascending",skills:"Hang Power Clean تطوير — 5×2 @ 72%",str:"Back Squat: 5×3 @ 72% + Deadlift: 4×2 @ 75%",wod:"EMOM 15:\n• دقيقة 1: 3 Hang Power Clean @ 70%\n• دقيقة 2: 5 Front Squat @ 65%\n• دقيقة 3: 200m Run",cd:"Full Posterior Chain",mc:"القوة في المرحلة الثانية تبني الأداء في الثالثة",scaled:"65% / 60% / 150m"},
+  "2-6-3":{wug:"400m + 10 Thruster (PVC) + Complex Prep",wus:"Thruster Warm-up: Squat + Press Mechanics",skills:"Thruster تقنية — ربط Front Squat + Push Press — 4×5",str:"Thruster: 5×4 @ 65% + Power Clean: 4×2 @ 72%",wod:"AMRAP 20:\n• 5 Thrusters @ 65%\n• 10 Pull-ups\n• 15 Box Jumps\n• 200m Run",cd:"Full Body Complex Recovery",mc:"Thruster هو أصعب الحركات وأكثرها فائدة — ابنِه بصبر",scaled:"55% / Jumping PU"},
+  // W7-12 P2
+  "2-7-1":{wug:"2 مين DU Practice + Gymnastics Prep",wus:"L-sit + TTB + C2B Warm-up",skills:"Chest-to-Bar Pull-ups — 5×5 | تنمية قوة الشد العالي",str:"Ring Pull-up: 5×5 + Strict Dip: 5×5 + L-sit: 3×Max",wod:"For Time:\n• 3 جولات:\n• 15 C2B Pull-ups\n• 15 Box Jump-Overs\n• 400m Run",cd:"Lat + Rotator Cuff Mobility",mc:"Chest-to-Bar تعني الشد الكامل — لا نصف حركات",scaled:"Regular Pull-ups"},
+  "2-7-2":{wug:"500m Row + Full Dynamic Warm-up",wus:"Deadlift + Clean Ascending",skills:"Clean Pull: 4×3 @ 80% Clean + Squat Clean: 4×2 @ 72%",str:"Back Squat: 5×2 @ 75% RM | Heavy Week",wod:"EMOM 18:\n• دقيقة 1: 2 Squat Clean @ 72%\n• دقيقة 2: 5 C2B\n• دقيقة 3: 8 Box Jumps\n• دقيقة 4: 12 Sit-ups\n• دقيقة 5: 200m Run\n• دقيقة 6: Rest",cd:"Full Leg + Hip Recovery",mc:"أسبوع التحميل الثقيل — ركّز على التقنية تحت الضغط",scaled:"65% / Regular PU"},
+  "2-7-3":{wug:"400m + Snatch Drills",wus:"Snatch Complex تصاعدي إلى 72%",skills:"Squat Snatch: 5×1 @ 72% + Snatch Balance: 3×3",str:"Jerk: 5×1 @ 75% + OHS: 4×3 @ 65%",wod:"AMRAP 20:\n• 1 Squat Snatch @ 70%\n• 2 Bar Muscle-ups\n• 3 Squat Clean @ 68%\n• 4 Toes-to-Bar\n• 5 Box Jumps",cd:"Full Olympic Recovery",mc:"كل الأنظاق مجتمعة في WOD واحد — هذا هو CrossFit",scaled:"60% / Pull-ups"},
+  "2-8-1":{wug:"Easy Bike + Light Mobility",wus:"Light Gymnastics Review",skills:"Gymnastics Deload — مراجعة تقنية خفيفة",str:"Push Press: 3×5 @ 55% | Deload",wod:"AMRAP 10 (خفيف):\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats",cd:"Full Mobility 20 دقيقة",mc:"الجودة في Deload تُعدّ للذروة",scaled:"كل شيء خفيف"},
+  "2-8-2":{wug:"Easy Row + Hip Mobility",wus:"Light Barbell Review",skills:"Squat Technique مراجعة",str:"Back Squat: 3×5 @ 55% + Front Squat: 3×5 @ 55%",wod:"Light Conditioning:\n• 3 جولات:\n• 400m Easy Run\n• 10 Goblet Squats\n• 10 Ring Rows",cd:"Full Body Stretch",mc:"خفف وزنك واستشفِ جسدك",scaled:"كل شيء خفيف"},
+  "2-8-3":{wug:"Easy Warm-up + PVC Work",wus:"Olympic Warm-up بـ PVC",skills:"Olympic Lifts مراجعة بوزن تقني",str:"Snatch: 5×2 @ 55% + Clean: 5×2 @ 55%",wod:"EMOM 12 (خفيف):\n• 2 Power Snatch\n• 2 Power Clean\n• 10 Air Squats",cd:"Full Recovery + Prep للأسابيع 9-12",mc:"4 أسابيع أخرى قوية + اختبارات نهائية تنتظرك",scaled:"كل شيء خفيف"},
+  "2-9-1":{wug:"3 مين Jump Rope + Gymnastics Circuit",wus:"Ring MU Drills",skills:"Ring Muscle-up تطوير — 4 جولات: أكثر من محاولة للـ MU",str:"Weighted Pull-up: 5×3 + HSPU Neg: 5×3",wod:"For Time:\n• 5 Ring MU\n• 10 Box Jump-Overs\n• 15 TTB\n× 4 جولات",cd:"Shoulder + Hip Mobility",mc:"كل محاولة Muscle-up تبني الثقة التي تحتاجها",scaled:"Jumping MU / Step-Overs / Knee Raise"},
+  "2-9-2":{wug:"500m Row + Olympic Warm-up",wus:"Clean & Jerk Ascending",skills:"Clean & Jerk تطوير — 5×1+1 @ 75%",str:"Front Squat: 5×2 @ 77% | Heavy Progression",wod:"EMOM 16:\n• دقيقة 1: 1 Clean @ 77%\n• دقيقة 2: 1 Jerk @ 77%\n• دقيقة 3: 5 Chest-to-Bar\n• دقيقة 4: 200m Run",cd:"Full Recovery",mc:"77% هي نقطة الانطلاق نحو الـ 90% في المرحلة القادمة",scaled:"70%"},
+  "2-9-3":{wug:"400m + 10 Burpees + Olympic Prep",wus:"Snatch Ascending إلى 73%",skills:"Squat Snatch: 5×1 @ 73%",str:"OHS: 4×3 @ 67% + Deadlift: 4×2 @ 77%",wod:"AMRAP 20:\n• 1 Squat Snatch @ 70%\n• 3 Ring MU\n• 5 Toes-to-Bar\n• 7 Wall Balls\n• 200m Run",cd:"Full Recovery Protocol",mc:"تراكم المهارات يُظهر نفسه في WODs من هذا النوع",scaled:"65% / Pull-ups"},
+  "2-10-1":{wug:"3 مين Bike + Peak Gymnastics Prep",wus:"Full Gymnastics Warm-up",skills:"Peak Test: Max Ring MU + Max HSPU + Max TTB",str:"Max Weighted Pull-up (1RM)",wod:'BENCHMARK "Barbara":\n• 5 جولات For Time:\n• 20 Pull-ups\n• 30 Push-ups\n• 40 Sit-ups\n• 50 Air Squats\n(راحة 3 دقائق بين الجولات)',cd:"Full Gymnastics Recovery",mc:"Barbara تختبر صبرك ونفَسك — قدرتك أكبر مما تظن",scaled:"10/20/30/40"},
+  "2-10-2":{wug:"Full Dynamic Warm-up + Barbell Ascending",wus:"Clean & Jerk Ascending إلى 78%",skills:"Clean 1RM Test + Jerk 1RM Test",str:"Back Squat 1RM Test",wod:'BENCHMARK "DT" الكامل:\n• 5 جولات For Time:\n• 12 Deadlift @ 102/70kg\n• 9 Hang Power Clean\n• 6 Push Jerk',cd:"Full Strength Recovery",mc:"DT هو مقياس CrossFit الكلاسيكي — سجّل وقتك",scaled:"70/47kg"},
+  "2-10-3":{wug:"400m + Olympic Prep كامل",wus:"Full Olympic Warm-up",skills:"Snatch 1RM + OHS 1RM",str:"Clean & Jerk 1RM Final Attempt",wod:'BENCHMARK "Karen":\n• For Time: 150 Wall Balls\n• (9kg/6kg, Target 3m/2.7m)',cd:"Full Recovery",mc:"Karen تختبر تحملك النفسي — 150 تكرار = 150 قراراً",scaled:"6kg/4kg"},
+  "2-11-1":{wug:"3 مين Jump Rope + Gymnastics Prep",wus:"Muscle-up + HSPU Warm-up",skills:"All Gymnastics Skills Review",str:"Weighted Pull-up: 5×3 + Dip: 5×5",wod:"For Time:\n• 3 جولات:\n• 10 Ring MU\n• 15 HSPU\n• 20 TTB\n• 25 Box Jumps",cd:"Full Mobility",mc:"4 حركات في جولة — أنت تملك المهارات الآن، استخدمها",scaled:"Jumping MU / Box HSPU / Knee Raise"},
+  "2-11-2":{wug:"500m Row + Full Warm-up",wus:"Heavy Barbell Warm-up",skills:"All Strength Movements Review",str:"Back Squat: 3×3 @ 78% + Deadlift: 3×2 @ 80%",wod:"EMOM 16:\n• دقيقة 1: 2 Squat Clean @ 78%\n• دقيقة 2: 3 Jerk @ 78%\n• دقيقة 3: 5 Box Jumps\n• دقيقة 4: 8 Ring Rows",cd:"Full Recovery",mc:"أسبوع ما قبل الاختبار — ركّز وثق بتدريبك",scaled:"70%"},
+  "2-11-3":{wug:"Full Dynamic Warm-up",wus:"Olympic Complex Ascending",skills:"Complex: 1 Snatch + 1 Clean + 1 Jerk — 5×1+1+1",str:"Peak Attempt: Snatch + C&J",wod:"AMRAP 20:\n• 1 Squat Snatch @ 75%\n• 1 Clean & Jerk @ 75%\n• 5 Ring MU\n• 10 Box Jump-Overs",cd:"Full Recovery",mc:"أسبوع قبل الاختبار — جسدك مستعد، ثق بنفسك",scaled:"70% / Pull-ups"},
+  "2-12-1":{wug:"Easy Warm-up",wus:"Light Gymnastics",skills:"Max Pull-up Test + Max HSPU Test",str:"Final Gymnastics Assessment",wod:'BENCHMARK "Murph" مختصر:\n• 1 Mile Run\n• 100 Pull-ups\n• 200 Push-ups\n• 300 Air Squats\n• 1 Mile Run',cd:"Murph Recovery Protocol",mc:"Murph هو أعظم Benchmark — إنهاؤه إنجاز حقيقي",scaled:"بأعداد نصف"},
+  "2-12-2":{wug:"Full Dynamic Warm-up",wus:"Peak Barbell Warm-up",skills:"Back Squat + Deadlift Final 1RM",str:"Clean 1RM + Jerk 1RM Final",wod:"Phase 2 Final WOD:\n• For Time:\n• 20 Deadlift @ 75%\n• 400m Run\n• 15 Squat Clean @ 70%\n• 400m Run\n• 10 Clean & Jerk @ 72%",cd:"Phase 2 Full Recovery",mc:"المرحلة الثانية تُكتمل — قوتك ارتفعت، مهاراتك نضجت",scaled:"65%/60%/65%"},
+  "2-12-3":{wug:"Full Warm-up",wus:"Olympic Final Warm-up",skills:"Snatch + C&J Final Attempts",str:"Full Olympic Assessment",wod:"Phase 2 Final Chipper:\n• 25 TTB\n• 20 Ring MU\n• 15 Squat Snatch @ 70%\n• 10 Clean & Jerk @ 75%\n• 400m Run",cd:"Full Phase Recovery + Phase 3 Goals",mc:"المرحلة 2 انتهت — أنت الآن رياضي CrossFit حقيقي. المرحلة 3 تبدأ!",scaled:"Knee Raise / Pull-ups / 65%/70%"}
+};
+
+// ─── PHASE 3: PERFORMANCE ────────────────────────────────────────────────────
+const P3 = {
+  "3-1-1":{wug:"3 مين Assault Bike + Peak Gymnastics Prep",wus:"Ring MU + Bar MU + HSPU Full Warm-up",skills:"Bar Muscle-up تسلسل — 4×3 Unbroken",str:"Strict Pull-up Weighted: 5×3 + Ring Dip Weighted: 5×5 + L-sit: 3×Max",wod:"For Time:\n• 3 جولات:\n• 10 Bar Muscle-ups\n• 15 HSPU\n• 20 TTB\n• 25 Box Jump-Overs",cd:"Shoulder Complex Recovery",mc:"في المرحلة 3، لا حد للأداء — كل تكرار هو استثمار في البطولة",scaled:"Jumping MU / Box HSPU"},
+  "3-1-2":{wug:"500m Row + Olympic Prep الكامل",wus:"Clean & Jerk إلى 80%",skills:"Squat Clean: 5×1 @ 82% | بداية التحميل الثقيل",str:"Back Squat: 5×2 @ 82% RM | مرحلة القوة القصوى",wod:"EMOM 15:\n• دقيقة 1: 1 Squat Clean @ 82%\n• دقيقة 2: 1 Jerk @ 82%\n• دقيقة 3: 5 Ring MU",cd:"Full Recovery Protocol",mc:"82% هو عتبة القوة الحقيقية — ادفع بثقة",scaled:"75%"},
+  "3-1-3":{wug:"400m + 10 Burpees + Olympic Prep",wus:"Snatch Ascending إلى 80%",skills:"Squat Snatch: 5×1 @ 80%",str:"Snatch: 5×1 @ 80% + Clean & Jerk: 5×1 @ 82%",wod:"AMRAP 20:\n• 1 Squat Snatch @ 78%\n• 1 Clean & Jerk @ 80%\n• 5 Bar MU\n• 10 TTB\n• 15 Box Jump-Overs",cd:"Full Olympic + Gymnastics Recovery",mc:"Complex WOD في أعلى مستوياته — هذا ما بنيناه من أجله",scaled:"72%/75% / Pull-ups"},
+  "3-2-1":{wug:"Double-Under Practice 3 مين + Gymnastics Circuit",wus:"HSPU + Handstand Walk Prep",skills:"Handstand Walk تقنية — من Wall Walk إلى محاولات الخطوات",str:"Strict HSPU: 5×5 + Weighted Pull-up: 5×3",wod:"For Time:\n• 21-15-9:\n• HSPU\n• Squat Cleans @ 80%\n• TTB",cd:"Shoulder + Wrist + Hip",mc:"Handstand Walk هي الحرية — تعلمها بجدية",scaled:"Box HSPU / 70%"},
+  "3-2-2":{wug:"500m Row + Barbell Prep",wus:"Front Squat Ascending إلى 82%",skills:"Front Squat: 5×2 @ 82% | ثاني أثقل حمل",str:"Deadlift: 5×2 @ 83% + Barbell Row: 4×5",wod:"EMOM 18:\n• دقيقة 1: 2 Front Squat @ 80%\n• دقيقة 2: 5 Chest-to-Bar\n• دقيقة 3: 8 Box Jump-Overs\n• دقيقة 4: 200m Run\n• دقيقة 5+6: Rest",cd:"Full Leg Recovery",mc:"الحمل الثقيل يكشف قوتك الحقيقية — ثق بالعملية",scaled:"75%/77%"},
+  "3-2-3":{wug:"400m + Olympic Prep",wus:"Clean & Snatch Complex",skills:"Snatch + Clean & Jerk Complex: 4×1+1+1 @ 78%",str:"OHS Heavy: 4×3 @ 72% + Snatch: 4×1 @ 82%",wod:"AMRAP 22:\n• 1 Squat Snatch @ 80%\n• 2 Clean & Jerk @ 80%\n• 5 Bar MU\n• 10 HSPU\n• 200m Run",cd:"Full Olympic Recovery",mc:"في المرحلة 3، الـ WODs أصبحت تمثّل قدراتك — أظهر كل ما لديك",scaled:"73% / Jumping MU / Box HSPU"},
+  "3-3-1":{wug:"3 مين Bike + Ring Work",wus:"Ring MU Warm-up",skills:"Ring Muscle-up: 5×3 Unbroken",str:"Ring Dip: 5×Max + Weighted Pull-up: 5×3",wod:'BENCHMARK "Annie":\n• For Time: 50-40-30-20-10:\n• Double-Unders\n• Sit-ups',cd:"Core + Hip Mobility",mc:"Annie تختبر سرعتك في DU وقوة الـ Core — سجّل وقتك",scaled:"Single Unders × 3"},
+  "3-3-2":{wug:"500m Row + Olympic Prep",wus:"Clean Ascending إلى 83%",skills:"Clean 1RM Attempt: اصعد تدريجياً",str:"Back Squat: 5×1 @ 85% | Heavy Single",wod:"For Time — 5 جولات:\n• 3 Squat Clean @ 83%\n• 6 Strict HSPU\n• 9 Chest-to-Bar",cd:"Full Strength Recovery",mc:"85% من Back Squat — أنت الآن تتحدى نفسك بجدية",scaled:"76%/80% / Box HSPU / Regular PU"},
+  "3-3-3":{wug:"400m + Snatch Prep",wus:"Snatch Ascending إلى 82%",skills:"Squat Snatch: 5×1 @ 82%",str:"Snatch 1RM Attempt + C&J 1RM Attempt",wod:"AMRAP 22:\n• 1 Snatch @ 80%\n• 3 Ring MU\n• 5 HSPU\n• 7 TTB\n• 200m Run",cd:"Full Recovery",mc:"أعلى مستوياتك حتى الآن — وهذا ليس الحد",scaled:"75% / Pull-ups / Box HSPU"},
+  "3-4-1":{wug:"Easy 5 دقائق + Mobility",wus:"Light Gymnastics",skills:"Skill Review خفيف",str:"Press: 3×5 @ 55% | Deload",wod:"AMRAP 10 (خفيف):\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats",cd:"20 دقائق Full Mobility",mc:"الراحة في الذروة تُحضّر للأداء الأعلى",scaled:"كل شيء خفيف"},
+  "3-4-2":{wug:"Easy Row + Hip Mobility",wus:"Light Barbell",skills:"Squat Review خفيف",str:"Squat: 3×5 @ 55% | Deload",wod:"Light For Time:\n• 3 جولات:\n• 400m Easy\n• 10 Goblet Squats",cd:"Full Body Foam Roll",mc:"4 أسابيع أخرى ستكون الأقوى في المرحلة",scaled:"كل شيء خفيف"},
+  "3-4-3":{wug:"Easy Warm-up",wus:"PVC Olympic",skills:"Olympic Review بـ PVC",str:"Light Olympic Lifts @ 55%",wod:"EMOM 12 (خفيف):\n• 2 Snatch\n• 2 Clean & Jerk\n• 10 Air Squats",cd:"Full Recovery + Goals Review",mc:"نصف المرحلة انتهى — الآن Benchmark WODs تنتظرك",scaled:"كل شيء خفيف"},
+  "3-5-1":{wug:"3 مين Jump Rope + Gymnastics Prep",wus:"Full Gymnastics Activation",skills:"Handstand Walk: محاولات مسافات أطول",str:"HSPU: 5×Max + C2B: 5×Max",wod:'BENCHMARK "Amanda":\n• 9-7-5:\n• Ring Muscle-ups\n• Squat Snatches @ 61/43kg',cd:"Shoulder + Hip Mobility",mc:"Amanda = Gymnastics + Olympic Lifting = CrossFit الحقيقي",scaled:"Jumping MU / 43/30kg"},
+  "3-5-2":{wug:"500m Row + Olympic Prep",wus:"Back Squat Ascending إلى 85%",skills:"Back Squat: 5×1 @ 85% → 87%",str:"Deadlift: 4×2 @ 85% | Near Max",wod:"EMOM 18:\n• دقيقة 1: 1 Back Squat @ 83%\n• دقيقة 2: 3 Deadlift @ 80%\n• دقيقة 3: 5 Ring MU\n• دقيقة 4: 200m Sprint",cd:"Full Posterior Chain Recovery",mc:"87% من Back Squat — أنت في أعلى مستوياتك",scaled:"80%/75%"},
+  "3-5-3":{wug:"400m + Complex Olympic Prep",wus:"Full Complex Warm-up",skills:"Squat Snatch + Clean & Jerk: 4×1+1 @ 83%",str:"Snatch: 4×1 @ 83% + C&J: 4×1 @ 85%",wod:'BENCHMARK "Grace":\n• For Time: 30 Clean & Jerks @ 61/43kg',cd:"Olympic Lifting Full Recovery",mc:"Grace = سرعة + قوة + تقنية. 30 تكرار تختبر كل شيء",scaled:"43/30kg"},
+  "3-6-1":{wug:"3 مين Bike + HSPU + MU Prep",wus:"Full Gymnastics Peak Warm-up",skills:"Bar MU + Ring MU: Max في جولات 3",str:"Weighted Pull-up 1RM + HSPU Max",wod:'BENCHMARK "Nate":\n• AMRAP 20 دقيقة:\n• 2 Ring Muscle-ups\n• 4 HSPU\n• 8 KB Swings (32/24kg)',cd:"Shoulder Complete Recovery",mc:"Nate = القوة والتحمل معاً — كل جولة هي انتصار",scaled:"Jumping MU / Box HSPU / 24kg"},
+  "3-6-2":{wug:"500m Row + Full Warm-up",wus:"Clean & Jerk إلى 87%",skills:"Clean & Jerk: 5×1 @ 87%",str:"Back Squat: 3×1 @ 88% → Final Push",wod:"For Time — 3 جولات:\n• 5 Squat Clean @ 85%\n• 10 Ring Dips\n• 15 TTB\n• 400m Run",cd:"Full Recovery",mc:"88% من Back Squat — قريب من القمة. 2 أسابيع متبقية",scaled:"78%"},
+  "3-6-3":{wug:"Full Prep Warm-up",wus:"Olympic Peak Warm-up",skills:"Squat Snatch: 3×1 @ 85%",str:"Snatch Heavy Triple Attempt + C&J Heavy",wod:"AMRAP 22:\n• 1 Squat Snatch @ 82%\n• 2 Clean & Jerk @ 83%\n• 3 Bar MU\n• 6 HSPU\n• 9 TTB\n• 200m Run",cd:"Full Olympic Recovery",mc:"في الأسابيع القليلة القادمة — أعظم أداء في حياتك الرياضية",scaled:"75%/77% / Pull-ups / Box HSPU"},
+  "3-7-1":{wug:"3 مين Jump Rope + Peak Gymnastics",wus:"Full Gymnastics Activation",skills:"Handstand Walk: Max Distance Attempt",str:"HSPU: Max Unbroken × 3 + Ring MU: Max × 3",wod:'BENCHMARK "Kalsu":\n• For Time: 100 Thrusters @ 61/43kg\n• كل دقيقة: 5 Burpees',cd:"Full Body Recovery",mc:"Kalsu هو اختبار الإرادة المطلق — 100 Thruster لمن يجرؤ",scaled:"43/30kg"},
+  "3-7-2":{wug:"500m Row + Peak Barbell Prep",wus:"Clean Ascending إلى 88%",skills:"Clean 1RM: ادفع نحو رقمك الأعلى",str:"Back Squat: 3×1 @ 90% | 90% Zone",wod:"EMOM 16:\n• دقيقة 1: 1 Clean @ 88%\n• دقيقة 2: 1 Jerk @ 88%\n• دقيقة 3: 3 Bar MU\n• دقيقة 4: 200m",cd:"Full Recovery",mc:"90% من Back Squat — أقصى ما يصله معظم الرياضيين",scaled:"80%"},
+  "3-7-3":{wug:"400m + Full Olympic Prep",wus:"Snatch إلى 85%",skills:"Squat Snatch: 3×1 @ 85% → 88%",str:"Olympic Lifts Peak: Snatch + C&J Heavy Singles",wod:"AMRAP 20:\n• 1 Squat Snatch @ 83%\n• 1 Clean & Jerk @ 85%\n• 5 Ring MU\n• 10 HSPU\n• 15 Box Jump-Overs\n• 200m Run",cd:"Olympic Full Recovery",mc:"أعلى تحميل Olympic في البرنامج — ذروة المرحلة 3",scaled:"75%/78%"},
+  "3-8-1":{wug:"Easy 5 مين + Mobility",wus:"Light Gymnastics",skills:"Deload — Skill Maintenance",str:"Light Press: 3×5 @ 55%",wod:"AMRAP 10 (خفيف):\n• 5 Ring MU\n• 10 Push-ups\n• 15 Sit-ups",cd:"20 دقائق Full Mobility",mc:"استرح وتعافَ — الإسبوعان القادمان هما القمة",scaled:"Jumping MU / كل شيء خفيف"},
+  "3-8-2":{wug:"Easy Row",wus:"Light Barbell",skills:"Squat Deload",str:"Squat: 3×5 @ 55%",wod:"Light Chipper:\n• 400m\n• 20 Goblet Squat\n• 400m\n• 20 Romanian DL",cd:"Full Body Foam Roll",mc:"الجسم يُصلح نفسه في الراحة",scaled:"كل شيء خفيف"},
+  "3-8-3":{wug:"Easy Warm-up",wus:"PVC Olympic",skills:"Olympic Light Review",str:"Snatch: 5×1 @ 55% + C&J: 5×1 @ 55%",wod:"EMOM 12 (خفيف):\n• 2 Snatch\n• 2 C&J\n• 10 Air Squats",cd:"Full Recovery + Final Phase Goals",mc:"الأسابيع 9-12: أعظم أداء في البرنامج السنوي",scaled:"كل شيء خفيف"},
+  "3-9-1":{wug:"3 مين Bike + Peak Prep",wus:"Full Gymnastics Activation",skills:"Bar MU + Ring MU + HSPU: All Max Tests",str:"Weighted Pull-up 1RM + Ring Dip Max",wod:'BENCHMARK "Murph":\n• 1 Mile Run\n• 100 Pull-ups\n• 200 Push-ups\n• 300 Air Squats\n• 1 Mile Run\n(مع Vest اختياري)',cd:"Murph Recovery: Ice + Stretch + Nutrition",mc:"Murph هو أسطورة — أكمله وستحمل الإنجاز مدى الحياة",scaled:"نصف الأعداد"},
+  "3-9-2":{wug:"Full Dynamic Warm-up",wus:"Olympic Ascending إلى 90%",skills:"Clean 1RM Peak Attempt + Jerk 1RM",str:"Back Squat: 3×1 @ 92% RM | Near Max",wod:"For Time:\n• 3 جولات:\n• 3 Squat Clean @ 88%\n• 6 Ring MU\n• 9 Strict HSPU\n• 400m Sprint",cd:"Full Peak Recovery",mc:"92% من Back Squat — أنت في القمة الآن",scaled:"80%"},
+  "3-9-3":{wug:"Full Prep",wus:"Snatch Ascending إلى 88%",skills:"Snatch 1RM Peak + C&J 1RM Peak",str:"Full Olympic Peak Attempts",wod:'BENCHMARK "Lumberjack 20":\n• 20 Deadlift @ 102kg\n• 400m Run\n• 20 KB Swings @ 32kg\n• 400m Run\n• 20 OHS @ 43kg\n• 400m Run\n• 20 Burpees',cd:"Full Recovery",mc:"الـ 1RM يُكتب في السجل — تحدّث عنه لسنوات",scaled:"تخفيض الأوزان 30%"},
+  "3-10-1":{wug:"Full Gymnastics Prep",wus:"Peak Gymnastics Activation",skills:"Max Bar MU + Max Ring MU (وثّق)",str:"Gymnastics Peak Test Day",wod:'BENCHMARK "The Seven":\n• 7 جولات For Time:\n• 7 Handstand Push-ups\n• 7 Thrusters @ 61kg\n• 7 Knees-to-Elbows\n• 7 Deadlifts @ 102kg\n• 7 Burpees\n• 7 KB Swings @ 32kg\n• 7 Pull-ups',cd:"Full Recovery",mc:"The Seven = أصعب Hero WOD. 7 جولات، 7 حركات، 7 بطولة",scaled:"تخفيض جميع الأوزان"},
+  "3-10-2":{wug:"Full Peak Warm-up",wus:"Olympic Full Ascending",skills:"Squat Clean + Jerk: Peak Attempt",str:"Back Squat: 1RM Final Attempt",wod:"Phase 3 Strength WOD:\n• For Time:\n• 5-4-3-2-1:\n• Squat Clean @ 88%\n• Jerk @ 88%\n• Bar MU",cd:"Full Recovery",mc:"1RM Back Squat — هذا الرقم يُحدد برنامج المرحلة 4",scaled:"80%"},
+  "3-10-3":{wug:"Full Olympic Prep",wus:"Snatch Ascending",skills:"Snatch 1RM Confirmed + C&J 1RM Confirmed",str:"Final Olympic 1RM Attempts",wod:'BENCHMARK "Elizabeth":\n• For Time: 21-15-9:\n• Squat Cleans @ 61/43kg\n• Ring Dips',cd:"Olympic Full Recovery",mc:"Elizabeth = Clean Power + Ring Strength = رياضي كامل",scaled:"43/30kg / Jumping Dips"},
+  "3-11-1":{wug:"3 مين Jump Rope + Full Prep",wus:"Peak Gymnastics",skills:"Handstand Walk: Max Distance Test",str:"All Gymnastics Tests: HSPU + MU + TTB",wod:"For Time:\n• 1 Mile Run\n• 50 Ring MU\n• 1 Mile Run",cd:"Full Recovery",mc:"50 Ring MU + Mile Runs — إن أكملته ستصبح أسطورة",scaled:"25 Jumping MU / 800m"},
+  "3-11-2":{wug:"Full Dynamic Warm-up",wus:"Peak Olympic Prep",skills:"All Strength 1RM Confirmation",str:"Back Squat + Deadlift + Front Squat: All 1RMs",wod:'BENCHMARK "Randy":\n• For Time: 75 Power Snatches @ 34kg',cd:"Full Recovery",mc:"75 Power Snatch متواصلة — هذا هو تحمل القوة",scaled:"25kg"},
+  "3-11-3":{wug:"Full Prep",wus:"Olympic Complex Ascending",skills:"Olympic Peak Complex: Snatch + Clean + Jerk",str:"Snatch + C&J: Final Peak Attempts",wod:'BENCHMARK "Isabel":\n• For Time: 30 Snatches @ 61/43kg',cd:"Full Olympic Recovery",mc:"Isabel = القوة الانفجارية الحقيقية في Snatch",scaled:"43/30kg"},
+  "3-12-1":{wug:"Final Phase Prep",wus:"All Gymnastics Activation",skills:"Final Gymnastics Assessment: All Skills",str:"Gymnastics 1RMs: Pull-up + HSPU + MU",wod:'HERO WOD "Arnie":\n• AMRAP 20:\n• 21 TTB\n• 15 Front Squat @ 61kg\n• 9 Hang Squat Clean Thruster',cd:"Full Recovery",mc:"المرحلة 3 اكتملت — أنت رياضي من المستوى الأعلى",scaled:"43kg"},
+  "3-12-2":{wug:"Full Warm-up",wus:"Peak Olympic Warm-up",skills:"Final Olympic Assessment: All 1RMs",str:"Phase 3 Final Strength: All Lifts",wod:"Phase 3 Final WOD:\n• For Time:\n• 10-8-6-4-2:\n• Squat Clean @ 85%\n• Clean & Jerk @ 85%\n• Ring MU",cd:"Phase 3 Full Recovery",mc:"Phase 3 انتهت — كل رقم سجّلته هو نقطة انطلاق للتثبيت",scaled:"78%"},
+  "3-12-3":{wug:"Full Prep",wus:"Olympic Final",skills:"Full Phase 3 Assessment",str:"All Final Records",wod:"Phase 3 Grand Finale:\n• For Time:\n• 1 Mile Run\n• 50 Wall Balls\n• 40 TTB\n• 30 HSPU\n• 20 Ring MU\n• 10 Clean & Jerk @ 80%\n• 1 Mile Run",cd:"Full Recovery + Phase 4 Goals Planning",mc:"المرحلة الثالثة = ذروة البرنامج. المرحلة الرابعة = تثبيت الإنجاز",scaled:"75% / تخفيض الأعداد"}
+};
+
+// ─── PHASE 4: CONSOLIDATION ──────────────────────────────────────────────────
+const P4 = {
+  "4-1-1":{wug:"3 مين Jump Rope + Gymnastics Prep",wus:"Full Gymnastics Activation",skills:"Skill Maintenance: Bar MU + Ring MU + HSPU — 3×3",str:"Push Press: 5×4 @ 70% | Maintenance Phase",wod:"AMRAP 20:\n• 5 Ring MU\n• 10 HSPU\n• 15 C2B\n• 20 Box Jump-Overs",cd:"Full Mobility",mc:"المرحلة 4 هي حفظ ما بنيته — كل جلسة هي صيانة للذروة",scaled:"Jumping MU / Box HSPU"},
+  "4-1-2":{wug:"500m Row + Olympic Prep",wus:"Back Squat Ascending",skills:"Back Squat: 5×3 @ 82% | Maintenance",str:"Deadlift: 4×3 @ 82% + Front Squat: 4×3 @ 78%",wod:"For Time:\n• 5 جولات:\n• 3 Squat Clean @ 82%\n• 5 Ring Dips\n• 7 Box Jumps\n• 200m Run",cd:"Full Leg Recovery",mc:"82% في المرحلة 4 — هذا الوزن الذي بنيته في 9 أشهر",scaled:"75%/72%"},
+  "4-1-3":{wug:"400m + Olympic Prep",wus:"Olympic Maintenance Warm-up",skills:"Snatch + C&J Maintenance: 5×1 @ 80%",str:"Olympic Lifts: 5×1 @ 80%",wod:"AMRAP 22:\n• 1 Snatch @ 78%\n• 2 C&J @ 80%\n• 4 Ring MU\n• 8 TTB\n• 12 Box Jump-Overs\n• 200m Run",cd:"Full Recovery",mc:"Maintenance يعني لا تفقد ما بنيته — كل جلسة مهمة",scaled:"72%/75%"},
+  "4-2-1":{wug:"Gymnastics Prep + Jump Rope",wus:"Skill Activation",skills:"Handstand Walk: Practice Sessions",str:"Weighted Pull-up: 5×3 + HSPU: 5×Max",wod:'BENCHMARK Repeat "Cindy":\n• AMRAP 20:\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats\n(قارن بنتيجة المرحلة 1)',cd:"Full Mobility",mc:"Cindy اليوم مقابل Cindy الأولى — ما الفرق؟ هذا تقدمك",scaled:"Banded / Knee PU"},
+  "4-2-2":{wug:"500m Row + Barbell Prep",wus:"Heavy Clean Prep",skills:"Clean Maintenance: 5×1 @ 82%",str:"Back Squat: 5×2 @ 84% + Deadlift: 4×2 @ 84%",wod:"EMOM 16:\n• دقيقة 1: 2 Clean @ 82%\n• دقيقة 2: 2 Jerk @ 82%\n• دقيقة 3: 3 Ring MU\n• دقيقة 4: 200m",cd:"Full Recovery",mc:"الحفاظ على الـ 82% يعني ستصل الـ 90% في دورة الغد",scaled:"75%"},
+  "4-2-3":{wug:"Full Prep",wus:"Olympic Prep",skills:"Snatch: 4×1 @ 82% + C&J: 4×1 @ 83%",str:"Olympic Maintenance: Near Max Singles",wod:"AMRAP 20:\n• 1 Snatch @ 80%\n• 2 C&J @ 82%\n• 5 Bar MU\n• 10 HSPU\n• 200m",cd:"Full Recovery",mc:"كل رياضي يصل الـ 80%+ في Olympic Lifting = رياضي متقدم حقاً",scaled:"75%/78%"},
+  "4-3-1":{wug:"Full Gymnastics Prep",wus:"Peak Skill Activation",skills:"Benchmark Skills Test: All Gymnastics",str:"All Gymnastics 1RMs",wod:'BENCHMARK Repeat "Fran":\n• 21-15-9:\n• Thrusters @ 43/30kg\n• Pull-ups\n(قارن بنتيجة Phase 1)',cd:"Full Recovery",mc:"Fran اليوم مقابل Fran في المرحلة 1 — هذا الرقم يُلخص سنتك",scaled:"30/20kg"},
+  "4-3-2":{wug:"Full Peak Warm-up",wus:"Olympic Ascending",skills:"All Strength 1RM Attempts: Squat + DL",str:"Back Squat 1RM Final + Deadlift 1RM Final",wod:'BENCHMARK Repeat "DT":\n• 5 جولات:\n• 12 DL @ 102/70kg\n• 9 HPC\n• 6 Push Jerk\n(قارن بنتيجة Phase 2)',cd:"Full Recovery",mc:"DT اليوم يعكس قوتك الحقيقية بعد سنة من التدريب",scaled:"70/47kg"},
+  "4-3-3":{wug:"Full Olympic Prep",wus:"Olympic Ascending",skills:"Snatch 1RM + C&J 1RM Annual Finale",str:"Annual Olympic Record Attempts",wod:'BENCHMARK Repeat "Helen":\n• 3 جولات:\n• 400m Run\n• 21 KB Swings @ 24/16kg\n• 12 Pull-ups\n(قارن بنتيجة Phase 1)',cd:"Full Recovery",mc:"Helen اليوم مقابل Helen في أول أسبوع — هذا هو تقدمك السنوي",scaled:"16/12kg"},
+  "4-4-1":{wug:"Easy Warm-up + Mobility",wus:"Light Gymnastics",skills:"Deload Skills",str:"Light Press: 3×5 @ 55%",wod:"Easy AMRAP 10:\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Squats",cd:"Full Mobility",mc:"الراحة قبل آخر 8 أسابيع — جسدك يستعد",scaled:"كل شيء خفيف"},
+  "4-4-2":{wug:"Easy Row",wus:"Light Barbell",skills:"Light Squat Review",str:"Light Squats: 3×5 @ 55%",wod:"Light Conditioning",cd:"Full Body Stretch",mc:"استرح واستشفِ",scaled:"كل شيء خفيف"},
+  "4-4-3":{wug:"Easy Warm-up",wus:"PVC Olympic",skills:"Light Olympic Review",str:"Light Olympic @ 55%",wod:"EMOM 12 خفيف",cd:"Full Stretch",mc:"Deload = تحضير للذروة",scaled:"كل شيء خفيف"},
+  "4-5-1":{wug:"3 مين Bike + Gymnastics",wus:"Full Activation",skills:"Ring MU + Bar MU: Max في 3 جولات",str:"Weighted Gymnastics: Pull-up + Dip + L-sit",wod:'BENCHMARK "Amanda" Repeat:\n• 9-7-5:\n• Ring MU\n• Squat Snatches @ 61/43kg',cd:"Shoulder + Hip",mc:"Amanda مجدداً — أين أصبحت؟",scaled:"Jumping MU / 43/30kg"},
+  "4-5-2":{wug:"500m Row + Olympic Prep",wus:"Heavy Ascending",skills:"Clean 1RM: محاولة تجاوز رقم Phase 3",str:"Back Squat: 3×1 @ 90%+",wod:"EMOM 16:\n• دقيقة 1: 1 Squat Clean @ 85%\n• دقيقة 2: 1 Jerk @ 85%\n• دقيقة 3: 3 Ring MU\n• دقيقة 4: 200m",cd:"Full Recovery",mc:"هل تجاوزت رقمك؟ هذا هو هدف المرحلة 4",scaled:"78%"},
+  "4-5-3":{wug:"400m + Full Olympic Prep",wus:"Snatch Ascending",skills:"Snatch 1RM: محاولة تجاوز Phase 3",str:"Olympic Lifts: Annual Peak",wod:"AMRAP 22:\n• 1 Snatch @ 83%\n• 2 C&J @ 85%\n• 5 Ring MU\n• 10 HSPU\n• 200m",cd:"Full Olympic Recovery",mc:"الرقم الجديد في Snatch = سنة من العمل في حركة واحدة",scaled:"78%/80%"},
+  "4-6-1":{wug:"Full Gymnastics Prep",wus:"Peak Skills",skills:"Handstand Walk: Max Distance PR",str:"All Gymnastics PRs",wod:'HERO WOD "DT" variant:\n• 10 جولات:\n• 12 Deadlift @ 70kg\n• 9 HPC\n• 6 Thruster',cd:"Full Recovery",mc:"10 جولات في DT variant = مستوى Championship",scaled:"47kg"},
+  "4-6-2":{wug:"Full Peak Warm-up",wus:"Olympic Heavy",skills:"All Strength Annual PRs",str:"Deadlift Annual 1RM + Front Squat Annual 1RM",wod:"For Time:\n• 5-4-3-2-1:\n• Squat Clean @ 87%\n• Jerk @ 87%\n• Bar MU",cd:"Full Recovery",mc:"آخر أرقام الأثقال للدورة — وثّق كل شيء",scaled:"80%"},
+  "4-6-3":{wug:"Full Olympic Prep",wus:"Annual Peak Warm-up",skills:"Annual Olympic PR Session",str:"All Olympic Annual 1RMs",wod:'BENCHMARK "Grace" Repeat:\n• For Time: 30 C&J @ 61/43kg',cd:"Full Olympic Recovery",mc:"Grace مجدداً — كم ثانية فرق بين البداية والآن؟",scaled:"43/30kg"},
+  "4-7-1":{wug:"Full Prep",wus:"Peak Gymnastics",skills:"Final Annual Gymnastics Test",str:"All Gymnastics Final Annual Records",wod:'HERO WOD "Murph" Weighted:\n• 1 Mile Run\n• 100 Pull-ups\n• 200 Push-ups\n• 300 Air Squats\n• 1 Mile Run\n(مع Vest)',cd:"Murph Full Recovery",mc:"Murph بـ Vest = الإنجاز الأعلى — أكملته؟ أنت بطل",scaled:"بدون Vest / نصف الأعداد"},
+  "4-7-2":{wug:"Full Peak Warm-up",wus:"Olympic Annual Final",skills:"Annual 1RM: Clean + Back Squat",str:"Final Annual Strength Assessment",wod:"Annual Strength WOD:\n• For Time:\n• 3 Squat Clean @ 90%\n• 3 Jerk @ 90%\n• 400m Sprint\n× 3 جولات",cd:"Full Recovery",mc:"90% في المرحلة النهائية — هذا هو الإنجاز السنوي",scaled:"83%"},
+  "4-7-3":{wug:"Full Olympic Prep",wus:"Annual Olympic Peak",skills:"Annual Olympic 1RMs: Snatch + C&J",str:"Snatch PR Attempt + C&J PR Attempt",wod:"Annual Olympic Final WOD:\n• AMRAP 25:\n• 1 Squat Snatch\n• 2 C&J\n• 3 Ring MU\n• 6 HSPU\n• 9 TTB\n• 12 Box Jump-Overs\n• 400m Run",cd:"Full Olympic Recovery",mc:"25 دقيقة تلخص 12 شهراً من العمل — أعطِ كل ما عندك",scaled:"75% / كل المكيّفات"},
+  "4-8-1":{wug:"Easy Mobility",wus:"Light Gymnastics",skills:"Final Deload Review",str:"Light Press",wod:"Easy AMRAP 10",cd:"Full Body Mobility 20 دقيقة",mc:"آخر أسبوع تعافٍ في الدورة — استعد للأسابيع الختامية",scaled:"كل شيء خفيف"},
+  "4-8-2":{wug:"Easy Row",wus:"Light Barbell",skills:"Light Review",str:"Light Squats",wod:"Light Conditioning",cd:"Full Body Stretch",mc:"استرح جيداً — 4 أسابيع ختامية تنتظرك",scaled:"كل شيء خفيف"},
+  "4-8-3":{wug:"Easy Warm-up",wus:"PVC Olympic",skills:"Light Olympic",str:"Light Olympic @ 55%",wod:"Light EMOM 12",cd:"Full Stretch + Final Goals Setting",mc:"حدّد هدفاً واحداً للأسابيع الأخيرة",scaled:"كل شيء خفيف"},
+  "4-9-1":{wug:"Full Prep",wus:"Gymnastics Peak",skills:"Annual Gymnastics Final Test: كل المهارات",str:"All Gymnastics Annual 1RMs",wod:'BENCHMARK "Isabel" Repeat:\n• For Time: 30 Snatches @ 61/43kg',cd:"Full Recovery",mc:"Isabel — من Phase 3 إلى الآن. كل تحسن = قيمة عمل سنوي",scaled:"43/30kg"},
+  "4-9-2":{wug:"Full Peak Warm-up",wus:"Annual Olympic Warm-up",skills:"All Strength Annual Finals",str:"Squat + DL + Front Squat: All Annual Records",wod:"Annual Heavy Chipper:\n• 20 Deadlift @ 82%\n• 16 Front Squat @ 78%\n• 12 Squat Clean @ 80%\n• 8 Clean & Jerk @ 82%\n• 4 Bar MU",cd:"Full Recovery",mc:"Chipper يتراكم مثل السنة — حركة بعد حركة حتى النهاية",scaled:"75%/72%/75%"},
+  "4-9-3":{wug:"Full Olympic Prep",wus:"Annual Peak",skills:"Annual Olympic PRs",str:"Snatch Annual PR + C&J Annual PR",wod:"Annual Complex WOD:\n• AMRAP 25:\n• 1 Snatch @ 82%\n• 2 C&J @ 83%\n• 5 Ring MU\n• 10 HSPU\n• 15 TTB\n• 20 Box Jump-Overs\n• 400m Run",cd:"Full Olympic Recovery",mc:"أعلى AMRAP في البرنامج بالكامل — أعطِ كل ما تملك",scaled:"75%/78% / الحركات المكيّفة"},
+  "4-10-1":{wug:"Full Final Prep",wus:"All Gymnastics",skills:"Final Annual Gymnastics Assessment",str:"Gymnastics Annual Records: Pull-up + HSPU + MU",wod:"Annual Final Gymnastics:\n• For Time:\n• 3 جولات:\n• 10 Ring MU\n• 15 HSPU\n• 20 TTB\n• 1 Mile Run",cd:"Full Recovery",mc:"هذا WOD لم تستطع تخيّله في الأسبوع الأول — أنت تغيّرت",scaled:"Jumping MU / Box HSPU"},
+  "4-10-2":{wug:"Full Annual Prep",wus:"Annual Olympic Final",skills:"Annual Strength Records: All",str:"Back Squat Annual PR + Deadlift Annual PR",wod:"Annual Heavy WOD:\n• 5 Rounds For Time:\n• 3 Squat Clean @ 88%\n• 3 Jerk @ 88%\n• 400m Run",cd:"Full Recovery",mc:"3 × 88% × 5 جولات = مقياس قوتك بعد 12 شهراً",scaled:"80%"},
+  "4-10-3":{wug:"Full Olympic Prep",wus:"Annual Olympic",skills:"Snatch + C&J Annual Final PRs",str:"Olympic Annual Records",wod:"Annual Olympic Grand Prix:\n• AMRAP 25:\n• 2 Squat Snatch @ 80%\n• 3 Clean & Jerk @ 83%\n• 5 Ring MU\n• 8 HSPU\n• 12 TTB\n• 400m Run",cd:"Full Olympic Recovery",mc:"هذا الـ AMRAP هو ملخص سنة من الجهد — أكمله بفخر",scaled:"75%/78%"},
+  "4-11-1":{wug:"Full Prep",wus:"Final Peak",skills:"Annual Records: ALL Gymnastics Final",str:"Gymnastics Grand Total",wod:'GRAND BENCHMARK "Murph" الكامل:\n• Weighted Vest\n• 1 Mile Run\n• 100 Pull-ups\n• 200 Push-ups\n• 300 Air Squats\n• 1 Mile Run\n(هذا هو اليوم الأكبر في السنة)',cd:"Full Recovery Protocol",mc:"إنهاء Murph بـ Vest = قمة المرحلة 4 والبرنامج السنوي بأكمله",scaled:"بدون Vest"},
+  "4-11-2":{wug:"Full Peak Warm-up",wus:"Final Olympic Warm-up",skills:"Annual Olympic All Records",str:"Back Squat Final PR + All Lifts",wod:"Final Heavy WOD — For Time:\n• 10-8-6-4-2:\n• Squat Clean @ 90%\n• Jerk @ 90%\n• Ring MU",cd:"Full Recovery",mc:"90% في WOD مركب = ذروة الأداء السنوي",scaled:"83%"},
+  "4-11-3":{wug:"Full Olympic Final Prep",wus:"Annual Peak Olympic",skills:"All Olympic Annual Final Attempts",str:"All Olympic PRs Final",wod:"Annual Olympic Championship WOD:\n• AMRAP 25:\n• 1 Squat Snatch @ 83%\n• 2 Clean & Jerk @ 85%\n• 3 Bar MU\n• 5 HSPU\n• 8 TTB\n• 200m Sprint",cd:"Full Recovery",mc:"آخر WOD من النوع Championship — أعطِ كل شيء",scaled:"78%/80%"},
+  "4-12-1":{wug:"Easy 5 مين + Full Mobility",wus:"Light Gymnastics",skills:"Annual Final Assessment: Gymnastics Portfolio",str:"Final Gymnastics Records Documentation",wod:"Annual Final Day 1 WOD:\n• For Time:\n• 21-15-9:\n• Bar MU\n• HSPU\n• TTB\n• + 400m في البداية والنهاية",cd:"Full Body Recovery",mc:"هذا آخر يوم تدريب في الدورة السنوية — أكمله بكل فخر",scaled:"Jumping MU / Box HSPU"},
+  "4-12-2":{wug:"Full Final Warm-up",wus:"Annual Olympic Final",skills:"Annual All Lifts Final Records",str:"Annual Grand Total: All Strength PRs",wod:"Annual Grand Final Strength WOD:\n• For Time:\n• 5 Squat Clean @ 88%\n• 5 Jerk @ 88%\n• 400m Sprint\n× 3 جولات",cd:"Full Recovery + Annual Review",mc:"سنة كاملة من العمل — كل رقم تسجله اليوم هو شهادة جهدك",scaled:"80%"},
+  "4-12-3":{wug:"Full Annual Grand Final Prep",wus:"All Olympic Prep",skills:"Annual Olympic Grand Final: All PRs",str:"Annual Olympic Grand Total",wod:"THE ANNUAL GRAND FINALE:\n• For Time:\n• 1 Mile Run\n• 30 Squat Snatches @ 75%\n• 400m Run\n• 20 Clean & Jerks @ 78%\n• 400m Run\n• 10 Ring MU\n• 10 HSPU\n• 10 TTB\n• 1 Mile Run",cd:"Grand Annual Recovery Ceremony",mc:"🏆 أكملت برنامجاً سنوياً كاملاً! 144 وحدة تدريبية، 4 مراحل، 12 شهراً من الجهد والتطور. أنت لم تعد كما كنت — أنت رياضي CrossFit حقيقي. استرح، احتفل، وابدأ الدورة القادمة بمستوى أعلى.",scaled:"65%/68% / Jumping MU / Box HSPU"}
+};
+
+const ALL_SESSIONS = {...P1, ...P2, ...P3, ...P4};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let currentPhase = null;
+let currentWeek = null;
+let currentDay = 1;
+let openPhases = {};
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+function init(){
+  buildSidebar();
+}
+
+function buildSidebar(){
+  const el = document.getElementById('sidebarContent');
+  let html = '';
+  PHASES.forEach(ph => {
+    html += `<div class="phase-group" data-phase="${ph.id}">
+      <button class="phase-btn" onclick="togglePhase(${ph.id})">
+        <div class="phase-indicator"></div>
+        <div style="flex:1">
+          <div class="phase-btn-text" style="font-size:0.95rem;font-family:'Oswald',sans-serif;font-weight:600;color:${ph.color}">${ph.name}</div>
+          <div style="font-size:0.72rem;color:var(--muted)">${ph.nameAr} · 12 أسبوع</div>
+        </div>
+        <span id="arrow-${ph.id}" style="color:var(--muted);transition:transform 0.2s;font-size:0.7rem">▼</span>
+      </button>
+      <div class="week-list" id="weeks-${ph.id}">
+        ${Array.from({length:12},(_,i)=>{
+          const w = i+1;
+          const isDeload = DELOAD_WEEKS.includes(w);
+          return `<button class="week-btn" id="wb-${ph.id}-${w}" onclick="selectWeek(${ph.id},${w})">
+            <span>الأسبوع ${w}</span>
+            <span class="week-badge ${isDeload?'deload-badge':''}">${isDeload?'🔄 Deload':'3 وحدات'}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+function togglePhase(id){
+  openPhases[id] = !openPhases[id];
+  const el = document.getElementById(`weeks-${id}`);
+  const arr = document.getElementById(`arrow-${id}`);
+  el.classList.toggle('open', !!openPhases[id]);
+  arr.style.transform = openPhases[id] ? 'rotate(180deg)' : '';
+  if(openPhases[id] && !currentPhase){
+    selectWeek(id, 1);
+  }
+}
+
+function selectWeek(phase, week){
+  // Update active states
+  if(currentPhase && currentWeek){
+    const old = document.getElementById(`wb-${currentPhase}-${currentWeek}`);
+    if(old) old.classList.remove('active');
+  }
+  currentPhase = phase;
+  currentWeek = week;
+  currentDay = 1;
+  const btn = document.getElementById(`wb-${phase}-${week}`);
+  if(btn) btn.classList.add('active');
+
+  // Ensure phase is open
+  if(!openPhases[phase]){
+    openPhases[phase] = true;
+    document.getElementById(`weeks-${phase}`).classList.add('open');
+    document.getElementById(`arrow-${phase}`).style.transform = 'rotate(180deg)';
+  }
+
+  // Update topbar
+  const ph = PHASES[phase-1];
+  document.getElementById('topbarInfo').textContent = `${ph.nameAr} · الأسبوع ${week} · ${ph.rm} RM`;
+
+  renderWeek();
+
+  // Close sidebar on mobile
+  if(window.innerWidth <= 900){
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+}
+
+function renderWeek(){
+  const ph = PHASES[currentPhase-1];
+  const isDeload = DELOAD_WEEKS.includes(currentWeek);
+  let html = `
+    <div class="week-header">
+      <div class="week-phase-tag" style="background:${ph.color}20;color:${ph.color};border:1px solid ${ph.color}40">
+        PHASE ${currentPhase} — ${ph.name.toUpperCase()}
+      </div>
+      <h2 class="week-title">الأسبوع ${currentWeek}</h2>
+      <div class="week-meta">
+        <div class="week-meta-item">🏋️ RM: ${ph.rm}</div>
+        <div class="week-meta-item">💥 RPE: ${ph.rpe}</div>
+        <div class="week-meta-item">📅 3 وحدات تدريبية</div>
+        <div class="week-meta-item">🗓️ أسبوع ${((currentPhase-1)*12)+currentWeek} من 48</div>
+      </div>
+    </div>`;
+
+  if(isDeload){
+    html += `<div class="deload-banner">🔄 <strong>أسبوع Deload</strong> — تخفيض الحجم والشدة للتعافي. كل الأحمال 40-55% RM. الأولوية للتقنية والمرونة.</div>`;
+  }
+
+  // Day tabs
+  html += `<div class="day-tabs">`;
+  for(let d=1;d<=3;d++){
+    const typeIdx = d-1;
+    html += `<div class="day-tab ${d===currentDay?'active':''}" onclick="selectDay(${d})">
+      <div class="day-tab-num">D${d}</div>
+      <div class="day-tab-type">${DAY_TYPES[typeIdx]}</div>
+      <div class="day-tab-title">${DAY_LABELS[typeIdx].split(' ')[0]}</div>
+    </div>`;
+  }
+  html += `</div>`;
+
+  // Session
+  html += renderSession(currentPhase, currentWeek, currentDay);
+
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function selectDay(d){
+  currentDay = d;
+  const tabs = document.querySelectorAll('.day-tab');
+  tabs.forEach((t,i) => t.classList.toggle('active', i+1===d));
+  const sessionHolder = document.querySelector('.session-card');
+  const newHtml = renderSession(currentPhase, currentWeek, d);
+  const tmp = document.createElement('div');
+  tmp.innerHTML = newHtml;
+  if(sessionHolder && sessionHolder.parentNode){
+    sessionHolder.parentNode.replaceChild(tmp.firstElementChild, sessionHolder);
+  }
+}
+
+function renderSession(phase, week, day){
+  const key = `${phase}-${week}-${day}`;
+  const s = ALL_SESSIONS[key];
+  if(!s){
+    return `<div class="session-card"><div class="empty-state">الوحدة ${key} غير متاحة حالياً</div></div>`;
+  }
+
+  const typeIdx = day-1;
+  const typeClass = ['type-gm','type-ws','type-gwm'][typeIdx];
+  const typeLabel = DAY_TYPES[typeIdx];
+  const ph = PHASES[phase-1];
+
+  const blocks = [
+    {num:'01', title:'General Warm-Up — الإحماء العام', time:'5 دقائق', body: s.wug, color:'var(--fire)'},
+    {num:'02', title:'Specific Warm-Up — الإحماء المخصص', time:'5 دقائق', body: s.wus, color:'var(--gold)'},
+    {num:'03', title:'Skills — المهارات التقنية', time:'10 دقائق', body: s.skills, color:'var(--steel)'},
+    {num:'04', title:'Strength Block — القوة', time:'10–15 دقيقة', body: s.str, color:'var(--fire)'},
+  ];
+
+  let blocksHtml = `<div class="lesson-blocks">`;
+  blocks.forEach(b => {
+    blocksHtml += `
+      <div class="lesson-block">
+        <div class="block-header">
+          <div class="block-num">${b.num}</div>
+          <div class="block-title">${b.title}</div>
+          <div class="block-time">${b.time}</div>
+        </div>
+        <div class="block-body">${b.body.replace(/\n/g,'<br>')}</div>
+      </div>`;
+  });
+
+  // WOD
+  let wodHtml = s.wod.replace(/\n/g,'<br>').replace(/•/g,'<b>•</b>');
+  blocksHtml += `
+    <div class="lesson-block wod-block">
+      <div class="block-header">
+        <div class="block-num" style="background:rgba(255,69,0,0.2)">05</div>
+        <div class="block-title">WOD — تمرين اليوم</div>
+        <div class="block-time">15–25 دقيقة</div>
+      </div>
+      <div class="block-body">${wodHtml}</div>
+      ${s.scaled ? `<div class="scaled-note">✓ Scaled: ${s.scaled}</div>` : ''}
+    </div>`;
+
+  // Cool Down
+  blocksHtml += `
+    <div class="lesson-block">
+      <div class="block-header">
+        <div class="block-num">06</div>
+        <div class="block-title">Cool Down + Recovery</div>
+        <div class="block-time">5 دقائق</div>
+      </div>
+      <div class="block-body">${s.cd.replace(/\n/g,'<br>').replace(/\|/g,' &nbsp;|&nbsp; ')}</div>
+    </div>
+    <div class="lesson-block mental-block" style="grid-column:1/-1">
+      <div class="block-header" style="justify-content:center">
+        <div class="block-num" style="background:rgba(58,142,240,0.2)">07</div>
+        <div class="block-title">Mental Cue — الرسالة الذهنية</div>
+      </div>
+      <div class="block-body">"${s.mc}"</div>
+    </div>`;
+
+  blocksHtml += `</div>`;
+
+  const weekTotal = ((phase-1)*12)+week;
+  return `<div class="session-card">
+    <div class="session-top">
+      <div class="session-top-info">
+        <h3>اليوم ${day} — ${DAY_LABELS[typeIdx]}</h3>
+        <p>المرحلة ${phase}: ${ph.nameAr} · الأسبوع ${week} (أسبوع ${weekTotal}/48)</p>
+      </div>
+      <div class="session-type-badge ${typeClass}">${typeLabel}</div>
+    </div>
+    ${blocksHtml}
+    <div class="stats-row">
+      <div class="stat-pill"><span>الشدة:</span><strong>${ph.rpe} RPE</strong></div>
+      <div class="stat-pill"><span>الحمل:</span><strong>${ph.rm} RM</strong></div>
+      <div class="stat-pill"><span>المدة:</span><strong>~60 دقيقة</strong></div>
+      <div class="stat-pill"><span>النوع:</span><strong>${DAY_TYPES[typeIdx]}</strong></div>
+    </div>
+  </div>`;
+}
+
+function toggleSidebar(){
+  const s = document.getElementById('sidebar');
+  const o = document.getElementById('overlay');
+  s.classList.toggle('open');
+  o.classList.toggle('show');
+}
+
+init();
+</script>
+</body>
+</html>
